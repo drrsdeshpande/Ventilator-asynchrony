@@ -1,0 +1,3986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+    (function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+    })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n", "eyJhbGciOiJSUzI1NiIsImtpZCI6IjA5ZmNiMTMxOGNkZGNmOWU4YjczZjZhMzM3ZTk2ZTIwNjJmMjEwZGIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwOTY3ODIwMzI5OTg5OTMxMDc0MyIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiI5Nzk0NmZmMDk3ODctdHJpZ2dlcmFzeW5jaHJvbnlfdjUuaHRtbC0xNDEifSwiZXhwIjoxNzYzNDQ3NDY5LCJpYXQiOjE3NjM0NDM4NjksImFsZyI6IlJTMjU2In0.QNqIVuxfpRgZbyv0GtQxSQJ4g9FM588ORC_yWOdfFefu4m6Xr09CUc0TJrIVNHarbvbnfHbWU5s2gaThFg77mZbieNLaT6d_f9jj0d5m9z7En9ZIP1aNkbTmdfsIOJQ6GDkExKX2SOdIORw7Gz0QFTMctD5jLXgYKjazoyjKFtgOz6MlqaneF05-JzIFjdoDY-h6q3S_pRRV3JFIrgQcYGNmIq6BPzeJl15ODGr0-LrN_W4FBSdUQmiie1bVpVSAicsBgeQgaE6wL_Mpm49Gwb91P1zLyyd1tGU14VNUGeydNjX5xDGkfbUQHrrF39hv_gZDl-xjlEhZPd4QF5YdnQ", "97946ff09787-triggerasynchrony_v5.html-141")
+    </script>
+    <script>
+    'use strict';
+    var h = typeof Object.defineProperties == "function" ? Object.defineProperty : function(a, b, d) {
+        if (a == Array.prototype || a == Object.prototype)
+            return a;
+        a[b] = d.value;
+        return a
+    };
+    function l(a) {
+        a = ["object" == typeof globalThis && globalThis, a, "object" == typeof window && window, "object" == typeof self && self, "object" == typeof global && global];
+        for (var b = 0; b < a.length; ++b) {
+            var d = a[b];
+            if (d && d.Math == Math)
+                return d
+        }
+        throw Error("Cannot find global object");
+    }
+    var n = l(this);
+    function p(a, b) {
+        if (b)
+            a:
+            {
+                var d = n;
+                a = a.split(".");
+                for (var c = 0; c < a.length - 1; c++) {
+                    var e = a[c];
+                    if (!(e in d))
+                        break a;
+                    d = d[e]
+                }
+                a = a[a.length - 1];
+                c = d[a];
+                b = b(c);
+                b != c && b != null && h(d, a, {
+                    configurable: !0,
+                    writable: !0,
+                    value: b
+                })
+            }
+    }
+    function r(a) {
+        function b(c) {
+            return a.next(c)
+        }
+        function d(c) {
+            return a.throw(c)
+        }
+        return new Promise(function(c, e) {
+            function f(g) {
+                g.done ? c(g.value) : Promise.resolve(g.value).then(b, d).then(f, e)
+            }
+            f(a.next())
+        })
+    }
+    function t(a) {
+        return r(a())
+    }
+    p("Object.values", function(a) {
+        return a ? a : function(b) {
+            var d = [],
+                c;
+            for (c in b)
+                Object.prototype.hasOwnProperty.call(b, c) && d.push(b[c]);
+            return d
+        }
+    });
+    p("Array.prototype.includes", function(a) {
+        return a ? a : function(b, d) {
+            var c = this;
+            c instanceof String && (c = String(c));
+            var e = c.length;
+            d = d || 0;
+            for (d < 0 && (d = Math.max(d + e, 0)); d < e; d++) {
+                var f = c[d];
+                if (f === b || Object.is(f, b))
+                    return !0
+            }
+            return !1
+        }
+    }); /*
+
+     MIT License
+
+     Copyright (c) 2017-2023 W.Y.
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the "Software"), to deal
+     in the Software without restriction, including without limitation the rights
+     to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+     copies of the Software, and to permit persons to whom the Software is
+     furnished to do so, subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in
+     all copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+     AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+     SOFTWARE.
+
+    */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    function u(a, b) {
+        const d = a.style;
+        b.backgroundColor && (d.backgroundColor = b.backgroundColor);
+        b.width && (d.width = `${b.width}px`);
+        b.height && (d.height = `${b.height}px`);
+        const c = b.style;
+        c != null && Object.keys(c).forEach(e => {
+            d[e] = c[e]
+        })
+    }
+    ;
+    var v = (() => {
+        let a = 0;
+        return () => {
+            a += 1;
+            return `u${`0000${(Math.random() * 1679616 << 0).toString(36)}`.slice(-4)}${a}`
+        }
+    })();
+    function w(a) {
+        const b = [];
+        for (let d = 0, c = a.length; d < c; d++)
+            b.push(a[d]);
+        return b
+    }
+    let x = null;
+    function y(a={}) {
+        return x ? x : a.l ? x = a.l : x = w(window.getComputedStyle(document.documentElement))
+    }
+    function z(a, b) {
+        return (a = (a.ownerDocument.defaultView || window).getComputedStyle(a).getPropertyValue(b)) ? parseFloat(a.replace("px", "")) : 0
+    }
+    function A(a, b={}) {
+        var d;
+        if (!(d = b.width)) {
+            d = z(a, "border-left-width");
+            var c = z(a, "border-right-width");
+            d = a.clientWidth + d + c
+        }
+        (b = b.height) || (b = z(a, "border-top-width"), c = z(a, "border-bottom-width"), b = a.clientHeight + b + c);
+        return {
+            width: d,
+            height: b
+        }
+    }
+    function B(a) {
+        return new Promise((b, d) => {
+            const c = new Image;
+            c.onload = () => {
+                c.decode().then(() => {
+                    requestAnimationFrame(() => b(c))
+                })
+            };
+            c.onerror = d;
+            c.crossOrigin = "anonymous";
+            c.decoding = "async";
+            c.src = a
+        })
+    }
+    function C(a) {
+        return t(function* () {
+            return Promise.resolve().then(() => (new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b => `data:image/svg+xml;charset=utf-8,${b}`)
+        })
+    }
+    function D(a, b, d) {
+        return t(function* () {
+            const c = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
+                e = document.createElementNS("http://www.w3.org/2000/svg", "foreignObject");
+            c.setAttribute("width", `${b}`);
+            c.setAttribute("height", `${d}`);
+            c.setAttribute("viewBox", `0 0 ${b} ${d}`);
+            e.setAttribute("width", "100%");
+            e.setAttribute("height", "100%");
+            e.setAttribute("x", "0");
+            e.setAttribute("y", "0");
+            e.setAttribute("externalResourcesRequired", "true");
+            c.appendChild(e);
+            e.appendChild(a);
+            return C(c)
+        })
+    }
+    var E = (a, b) => {
+        if (a instanceof b)
+            return !0;
+        a = Object.getPrototypeOf(a);
+        return a === null ? !1 : a.constructor.name === b.name || E(a, b)
+    };
+    function F(a, b) {
+        return y(b).map(d => {
+            const c = a.getPropertyValue(d),
+                e = a.getPropertyPriority(d);
+            return `${d}: ${c}${e ? " !important" : ""};`
+        }).join(" ")
+    }
+    function G(a, b, d, c) {
+        a = window.getComputedStyle(a, d);
+        var e = a.getPropertyValue("content");
+        if (e !== "" && e !== "none") {
+            var f = v();
+            try {
+                b.className = `${b.className} ${f}`
+            } catch (k) {
+                return
+            }
+            e = document.createElement("style");
+            var g = e.appendChild;
+            d = `.${f}:${d}`;
+            a.cssText ? (c = a.getPropertyValue("content"), c = `${a.cssText} content: '${c.replace(/'|"/g, "")}';`) : c = F(a, c);
+            g.call(e, document.createTextNode(`${d}{${c}}`));
+            b.appendChild(e)
+        }
+    }
+    ;
+    function H(a) {
+        return a.search(/^(data:)/) !== -1
+    }
+    function I(a, b, d) {
+        return t(function* () {
+            const c = yield fetch(a, b);
+            if (c.status === 404)
+                throw Error(`Resource "${c.url}" not found`);
+            const e = yield c.blob();
+            return new Promise((f, g) => {
+                const k = new FileReader;
+                k.onerror = g;
+                k.onloadend = () => {
+                    try {
+                        f(d({
+                            o: c,
+                            result: k.result
+                        }))
+                    } catch (m) {
+                        g(m)
+                    }
+                };
+                k.readAsDataURL(e)
+            })
+        })
+    }
+    const J = {};
+    function K(a, b, d) {
+        let c = a.replace(/\?.*/, "");
+        d && (c = a);
+        /ttf|otf|eot|woff2?/i.test(c) && (c = c.replace(/.*\//, ""));
+        return b ? `[${b}]${c}` : c
+    }
+    function L(a, b, d) {
+        return t(function* () {
+            const c = K(a, b, d.C);
+            if (J[c] != null)
+                return J[c];
+            d.u && (a += (/\?/.test(a) ? "&" : "?") + (new Date).getTime());
+            let e;
+            try {
+                const f = yield I(a, d.i, ({o: g, result: k}) => {
+                    b || (b = g.headers.get("Content-Type") || "");
+                    return k.split(/,/)[1]
+                });
+                e = `data:${b};base64,${f}`
+            } catch (f) {
+                e = d.B || ""
+            }
+            return J[c] = e
+        })
+    }
+    ;
+    const M = {
+        P: "application/font-woff",
+        R: "application/font-woff",
+        N: "application/font-truetype",
+        v: "application/vnd.ms-fontobject",
+        H: "image/png",
+        F: "image/jpeg",
+        D: "image/jpeg",
+        A: "image/gif",
+        M: "image/tiff",
+        L: "image/svg+xml",
+        O: "image/webp"
+    };
+    function N(a) {
+        return (a = /\.([^./]*?)$/g.exec(a)) ? a[1] : ""
+    }
+    ;
+    function O(a) {
+        return t(function* () {
+            const b = a.toDataURL();
+            return b === "data:," ? a.cloneNode(!1) : B(b)
+        })
+    }
+    function aa(a, b) {
+        return t(function* () {
+            if (a.currentSrc) {
+                var d = document.createElement("canvas");
+                const c = d.getContext("2d");
+                d.width = a.clientWidth;
+                d.height = a.clientHeight;
+                c == null || c.drawImage(a, 0, 0, d.width, d.height);
+                d = d.toDataURL();
+                return B(d)
+            }
+            d = a.poster;
+            d = yield L(d, M[N(d).toLowerCase()] || "", b);
+            return B(d)
+        })
+    }
+    function ba(a, b) {
+        return t(function* () {
+            try {
+                let d;
+                if (a == null ? 0 : (d = a.contentDocument) == null ? 0 : d.body)
+                    return yield P(a.contentDocument.body, b, !0)
+            } catch (d) {}
+            return a.cloneNode(!1)
+        })
+    }
+    function ca(a, b) {
+        return t(function* () {
+            return E(a, HTMLCanvasElement) ? O(a) : E(a, HTMLVideoElement) ? aa(a, b) : E(a, HTMLIFrameElement) ? ba(a, b) : a.cloneNode(a.tagName != null && a.tagName.toUpperCase() === "SVG")
+        })
+    }
+    function da(a, b, d) {
+        return t(function* () {
+            if (b.tagName != null && b.tagName.toUpperCase() === "SVG")
+                return b;
+            let c = [];
+            if (a.tagName != null && a.tagName.toUpperCase() === "SLOT" && a.assignedNodes)
+                c = w(a.assignedNodes());
+            else {
+                let e;
+                if (E(a, HTMLIFrameElement) && ((e = a.contentDocument) == null ? 0 : e.body))
+                    c = w(a.contentDocument.body.childNodes);
+                else {
+                    let f;
+                    c = w(((f = a.shadowRoot) != null ? f : a).childNodes)
+                }
+            }
+            if (c.length === 0 || E(a, HTMLVideoElement))
+                return b;
+            yield c.reduce((e, f) => e.then(() => P(f, d)).then(g => {
+                g && b.appendChild(g)
+            }), Promise.resolve());
+            return b
+        })
+    }
+    function ea(a, b, d) {
+        const c = b.style;
+        if (c) {
+            var e = window.getComputedStyle(a);
+            e.cssText ? (c.cssText = e.cssText, c.transformOrigin = e.transformOrigin) : y(d).forEach(f => {
+                let g = e.getPropertyValue(f);
+                f === "font-size" && g.endsWith("px") && (g = `${Math.floor(parseFloat(g.substring(0, g.length - 2))) - .1}px`);
+                E(a, HTMLIFrameElement) && f === "display" && g === "inline" && (g = "block");
+                f === "d" && b.getAttribute("d") && (g = `path(${b.getAttribute("d")})`);
+                c.setProperty(f, g, e.getPropertyPriority(f))
+            })
+        }
+    }
+    function fa(a, b) {
+        E(a, HTMLSelectElement) && (b = Array.from(b.children).find(d => a.value === d.getAttribute("value"))) && b.setAttribute("selected", "")
+    }
+    function ha(a, b) {
+        return t(function* () {
+            var d = a.querySelectorAll ? a.querySelectorAll("use") : [];
+            if (d.length === 0)
+                return a;
+            var c = {};
+            for (var e = 0; e < d.length; e++) {
+                var f = d[e].getAttribute("xlink:href");
+                if (f) {
+                    const g = document.querySelector(f);
+                    a.querySelector(f) || !g || c[f] || (c[f] = yield P(g, b, !0))
+                }
+            }
+            d = Object.values(c);
+            if (d.length) {
+                c = document.createElementNS("http://www.w3.org/1999/xhtml", "svg");
+                c.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+                c.style.position = "absolute";
+                c.style.width = "0";
+                c.style.height = "0";
+                c.style.overflow = "hidden";
+                c.style.display = "none";
+                e = document.createElementNS("http://www.w3.org/1999/xhtml", "defs");
+                c.appendChild(e);
+                for (f = 0; f < d.length; f++)
+                    e.appendChild(d[f]);
+                a.appendChild(c)
+            }
+            return a
+        })
+    }
+    function P(a, b, d) {
+        return t(function* () {
+            return d || !b.filter || b.filter(a) ? Promise.resolve(a).then(c => ca(c, b)).then(c => da(a, c, b)).then(c => {
+                E(c, Element) && (ea(a, c, b), G(a, c, ":before", b), G(a, c, ":after", b), E(a, HTMLTextAreaElement) && (c.textContent = a.value), E(a, HTMLInputElement) && c.setAttribute("value", a.value), fa(a, c));
+                return c
+            }).then(c => ha(c, b)) : null
+        })
+    }
+    ;
+    const Q = /url\((['"]?)([^'"]+?)\1\)/g,
+        ia = /url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,
+        ja = /src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;
+    function ka(a) {
+        const b = [];
+        a.replace(Q, (d, c, e) => {
+            b.push(e);
+            return d
+        });
+        return b.filter(d => !H(d))
+    }
+    function la(a, b, d, c) {
+        return t(function* () {
+            try {
+                const e = d ? (new URL(b, d || void 0)).toString() : b;
+                let f;
+                f = yield L(e, M[N(b).toLowerCase()] || "", c);
+                return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g, "\\$1")})(['"]?\\))`, "g"), `$1${f}$3`)
+            } catch (e) {}
+            return a
+        })
+    }
+    function ma(a, {I: b}) {
+        return b ? a.replace(ja, d => {
+            for (;;) {
+                const [c, , e] = ia.exec(d) || [],
+                    f = c,
+                    g = e;
+                if (!g)
+                    return "";
+                if (g === b)
+                    return `src: ${f};`
+            }
+        }) : a
+    }
+    function R(a, b, d) {
+        return t(function* () {
+            if (a.search(Q) === -1)
+                return a;
+            const c = ma(a, d);
+            return ka(c).reduce((e, f) => e.then(g => la(g, f, b, d)), Promise.resolve(c))
+        })
+    }
+    ;
+    function S(a, b, d) {
+        return t(function* () {
+            var c;
+            const e = (c = b.style) == null ? void 0 : c.getPropertyValue(a);
+            return e ? (c = yield R(e, null, d), b.style.setProperty(a, c, b.style.getPropertyPriority(a)), !0) : !1
+        })
+    }
+    function na(a, b) {
+        return t(function* () {
+            (yield S("background", a, b)) || (yield S("background-image", a, b));
+            (yield S("mask", a, b)) || (yield S("-webkit-mask", a, b)) || (yield S("mask-image", a, b)) || (yield S("-webkit-mask-image", a, b))
+        })
+    }
+    function oa(a, b) {
+        return t(function* () {
+            const d = E(a, HTMLImageElement);
+            if (d && !H(a.src) || E(a, SVGImageElement) && !H(a.href.baseVal)) {
+                var c = d ? a.src : a.href.baseVal,
+                    e = yield L(c, M[N(c).toLowerCase()] || "", b);
+                yield new Promise((f, g) => {
+                    a.onload = f;
+                    a.onerror = b.m ? (...k) => {
+                        try {
+                            f(b.m(...k))
+                        } catch (m) {
+                            g(m)
+                        }
+                    } : g;
+                    a.decode && (a.decode = f);
+                    a.loading === "lazy" && (a.loading = "eager");
+                    d ? (a.srcset = "", a.src = e) : a.href.baseVal = e
+                })
+            }
+        })
+    }
+    function pa(a, b) {
+        return t(function* () {
+            const d = w(a.childNodes).map(c => T(c, b));
+            yield Promise.all(d).then(() => a)
+        })
+    }
+    function T(a, b) {
+        return t(function* () {
+            E(a, Element) && (yield na(a, b), yield oa(a, b), yield pa(a, b))
+        })
+    }
+    ;
+    const U = {};
+    function V(a) {
+        return t(function* () {
+            var b = U[a];
+            if (b != null)
+                return b;
+            b = yield (yield fetch(a)).text();
+            b = {
+                url: a,
+                cssText: b
+            };
+            return U[a] = b
+        })
+    }
+    function W(a, b) {
+        return t(function* () {
+            let d = a.cssText;
+            const c = /url\(["']?([^"')]+)["']?\)/g,
+                e = (d.match(/url\([^)]+\)/g) || []).map(f => t(function* () {
+                    let g = f.replace(c, "$1");
+                    g.startsWith("https://") || (g = (new URL(g, a.url)).href);
+                    return I(g, b.i, ({result: k}) => {
+                        d = d.replace(f, `url(${k})`);
+                        return [f, k]
+                    })
+                }));
+            return Promise.all(e).then(() => d)
+        })
+    }
+    function X(a) {
+        if (a == null)
+            return [];
+        const b = [];
+        a = a.replace(/(\/\*[\s\S]*?\*\/)/gi, "");
+        for (var d = RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})", "gi");;) {
+            var c = d.exec(a);
+            if (c === null)
+                break;
+            b.push(c[0])
+        }
+        a = a.replace(d, "");
+        d = /@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;
+        for (c = RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})", "gi");;) {
+            let e = d.exec(a);
+            if (e === null)
+                if (e = c.exec(a), e === null)
+                    break;
+                else
+                    d.lastIndex = c.lastIndex;
+            else
+                c.lastIndex =
+                d.lastIndex;
+            b.push(e[0])
+        }
+        return b
+    }
+    function qa(a, b) {
+        return t(function* () {
+            const d = [],
+                c = [];
+            a.forEach(e => {
+                if ("cssRules" in e)
+                    try {
+                        w(e.cssRules || []).forEach((f, g) => {
+                            if (f.type === CSSRule.IMPORT_RULE) {
+                                let k = g + 1;
+                                f = V(f.href).then(m => W(m, b)).then(m => X(m).forEach(q => {
+                                    try {
+                                        e.insertRule(q, q.startsWith("@import") ? k += 1 : e.cssRules.length)
+                                    } catch (Da) {}
+                                })).catch(() => {});
+                                c.push(f)
+                            }
+                        })
+                    } catch (f) {
+                        const g = a.find(k => k.href == null) || document.styleSheets[0];
+                        e.href != null && c.push(V(e.href).then(k => W(k, b)).then(k => X(k).forEach(m => {
+                            g.insertRule(m, g.cssRules.length)
+                        })).catch(() =>
+                        {}))
+                    }
+            });
+            return Promise.all(c).then(() => {
+                a.forEach(e => {
+                    if ("cssRules" in e)
+                        try {
+                            w(e.cssRules || []).forEach(f => {
+                                d.push(f)
+                            })
+                        } catch (f) {}
+                });
+                return d
+            })
+        })
+    }
+    function ra(a) {
+        return a.filter(b => b.type === CSSRule.FONT_FACE_RULE).filter(b => b.style.getPropertyValue("src").search(Q) !== -1)
+    }
+    function sa(a, b) {
+        return t(function* () {
+            if (a.ownerDocument == null)
+                throw Error("Provided element is not within a Document");
+            var d = w(a.ownerDocument.styleSheets);
+            d = yield qa(d, b);
+            return ra(d)
+        })
+    }
+    function ta(a) {
+        function b(c) {
+            (c.style.fontFamily || getComputedStyle(c).fontFamily).split(",").forEach(e => {
+                d.add(e.trim().replace(/["']/g, ""))
+            });
+            Array.from(c.children).forEach(e => {
+                e instanceof HTMLElement && b(e)
+            })
+        }
+        const d = new Set;
+        b(a);
+        return d
+    }
+    function ua(a, b) {
+        return t(function* () {
+            const d = yield sa(a, b),
+                c = ta(a);
+            return (yield Promise.all(d.filter(e => c.has(e.style.fontFamily.trim().replace(/["']/g, ""))).map(e => R(e.cssText, e.parentStyleSheet ? e.parentStyleSheet.href : null, b)))).join("\n")
+        })
+    }
+    function va(a, b) {
+        return t(function* () {
+            const d = b.j != null ? b.j : b.K ? null : yield ua(a, b);
+            if (d) {
+                const c = document.createElement("style");
+                c.appendChild(document.createTextNode(d));
+                a.firstChild ? a.insertBefore(c, a.firstChild) : a.appendChild(c)
+            }
+        })
+    }
+    ;
+    function wa(a, b={}) {
+        return t(function* () {
+            const {width: d, height: c} = A(a, b),
+                e = yield P(a, b, !0);
+            yield va(e, b);
+            yield T(e, b);
+            u(e, b);
+            return yield D(e, d, c)
+        })
+    }
+    function xa(a, b={}) {
+        return t(function* () {
+            const {width: d, height: c} = A(a, b);
+            var e = yield wa(a, b);
+            e = yield B(e);
+            const f = document.createElement("canvas"),
+                g = f.getContext("2d"),
+                k = b.G || window.devicePixelRatio || 1,
+                m = b.h || d,
+                q = b.g || c;
+            f.width = m * k;
+            f.height = q * k;
+            !b.J && (f.width > 16384 || f.height > 16384) && (f.width > 16384 && f.height > 16384 ? f.width > f.height ? (f.height *= 16384 / f.width, f.width = 16384) : (f.width *= 16384 / f.height, f.height = 16384) : f.width > 16384 ? (f.height *= 16384 / f.width, f.width = 16384) : (f.width *= 16384 / f.height, f.height =
+            16384));
+            f.style.width = `${m}`;
+            f.style.height = `${q}`;
+            b.backgroundColor && (g.fillStyle = b.backgroundColor, g.fillRect(0, 0, f.width, f.height));
+            g.drawImage(e, 0, 0, f.width, f.height);
+            return f
+        })
+    }
+    function ya(a, b={}) {
+        return t(function* () {
+            return (yield xa(a, b)).toDataURL()
+        })
+    }
+    ;
+    const za = ["gemini.google.com", "corp.google.com", "proxy.googlers.com"];
+    function Y() {
+        return document.body.querySelectorAll('[class*="animate"]').length > 0
+    }
+    function Z(a) {
+        return t(function* () {
+            try {
+                return yield ya(a, {
+                    h: a.offsetWidth,
+                    g: a.offsetHeight
+                })
+            } catch (d) {
+                var b = a.offsetHeight;
+                const c = document.createElement("canvas");
+                c.width = a.offsetWidth;
+                c.height = b;
+                return c.toDataURL("image/png")
+            }
+        })
+    }
+    function Aa() {
+        return t(function* () {
+            const a = document.body.offsetWidth,
+                b = document.body.offsetHeight,
+                d = document.body.cloneNode(!0);
+            d.querySelectorAll('[class*="animate"]').forEach(c => {
+                c.classList.remove(...Array.from(c.classList).filter(e => e.startsWith("animate")))
+            });
+            d.style.width = `${a}px`;
+            d.style.height = `${b}px`;
+            return d
+        })
+    }
+    function Ba(a) {
+        return t(function* () {
+            let b = document.body;
+            if (Y()) {
+                var d = yield Aa();
+                b = d;
+                document.body.appendChild(d)
+            }
+            d = yield Z(b);
+            Y() && document.body.removeChild(b);
+            window.parent.postMessage({
+                type: "SEND_SCREENSHOT",
+                image: d,
+                topOffset: document.documentElement.scrollTop
+            }, a.origin)
+        })
+    }
+    function Ca(a) {
+        return t(function* () {
+            const b = {
+                type: "SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",
+                image: yield Z(document.body),
+                topOffset: 0
+            };
+            window.parent.postMessage(b, a.origin)
+        })
+    }
+    window.addEventListener("message", a => t(function* () {
+        if (za.some(d => a.origin.includes(d))) {
+            var b = a.data;
+            b && (b.type === "MAKE_SCREENSHOT" && (yield Ba(a)), b.type === "MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION" && (yield Ca(a)))
+        }
+    }));
+    </script>
+    <script>
+    (function() {
+        // Ensure this script is executed only once
+        if (window.firebaseAuthBridgeScriptLoaded) {
+            return;
+        }
+        window.firebaseAuthBridgeScriptLoaded = true;
+
+        let nextTokenPromiseId = 0;
+
+        // Stores { resolve, reject } for ongoing token requests
+        const pendingTokenPromises = {};
+
+        // Listen for messages from the Host Application
+        window.addEventListener('message', function(event) {
+
+            const messageData = event.data;
+
+            if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+                const {success, token, error, promiseId} = messageData ?? {};
+                if (pendingTokenPromises[promiseId]) {
+                    if (success) {
+                        pendingTokenPromises[promiseId].resolve(token);
+                    } else {
+                        pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+                    }
+                    delete pendingTokenPromises[promiseId];
+                }
+            }
+        });
+
+        // Expose a function for the Generated App to request a new Firebase token
+        window.requestNewFirebaseToken = function() {
+            const currentPromiseId = nextTokenPromiseId++;
+            const promise = new Promise((resolve, reject) => {
+                pendingTokenPromises[currentPromiseId] = {
+                    resolve,
+                    reject
+                };
+            });
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({
+                    type: 'REQUEST_NEW_FIREBASE_TOKEN',
+                    promiseId: currentPromiseId
+                }, '*');
+            } else {
+                pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+                delete pendingTokenPromises[currentPromiseId];
+            }
+            return promise;
+        };
+    })();
+    </script>
+    <script>
+    let realOriginalGetUserMedia = null;
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    }
+
+    (function() {
+        if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+            try {
+                Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+                    get: function() {
+                        return undefined; // Or throw an error
+                    },
+                    configurable: false
+                });
+            } catch (error) {
+                console.error("Error defining prototype getter:", error);
+            }
+        }
+    })();
+
+    (function() {
+        const pendingMediaResolvers = {};
+        let nextMediaPromiseId = 0;
+
+        function requestMediaPermissions(constraints) {
+            const mediaPromiseId = nextMediaPromiseId++;
+            const promise = new Promise((resolve, reject) => {
+                pendingMediaResolvers[mediaPromiseId] = (granted) => {
+                    delete pendingMediaResolvers[mediaPromiseId];
+                    resolve(granted);
+                };
+            });
+
+            window.parent.postMessage({
+                type: 'requestMediaPermission',
+                constraints: constraints,
+                promiseId: mediaPromiseId,
+            }, '*');
+
+            return promise;
+        }
+
+        let originalGetUserMedia = realOriginalGetUserMedia;
+
+        function interceptGetUserMedia() {
+            if (navigator.mediaDevices) {
+                Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+                    value: function(constraints) {
+                        return requestMediaPermissions(constraints).then((granted) => {
+                            if (granted) {
+                                if (originalGetUserMedia) {
+                                    return originalGetUserMedia(constraints);
+                                } else {
+                                    throw new Error("Original getUserMedia not available.");
+                                }
+                            } else {
+                                throw new DOMException('Permission denied', 'NotAllowedError');
+                            }
+                        });
+                    },
+                    writable: false,
+                    configurable: false
+                });
+            }
+        }
+
+        interceptGetUserMedia();
+
+        const observer = new MutationObserver(function(mutationsList, observer) {
+            for (const mutation of mutationsList) {
+                if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+                    interceptGetUserMedia();
+                } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+                    interceptGetUserMedia();
+                } else if (mutation.type === 'childList' && mutation.addedNodes) {
+                    mutation.addedNodes.forEach(node => {
+                        if (node === navigator.mediaDevices) {
+                            interceptGetUserMedia();
+                        }
+                    });
+                }
+            }
+        });
+
+        function interceptSpeechRecognition() {
+            if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+                return;
+            }
+
+            const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            const SpeechRecognitionWrapper = function(...args) {
+                const recognizer = new OriginalSpeechRecognition(...args);
+                const originalStart = recognizer.start.bind(recognizer);
+
+                recognizer.start = function() {
+                    requestMediaPermissions({
+                        audio: true
+                    }).then(granted => {
+                        if (granted) {
+                            originalStart();
+                        } else {
+                            const errorEvent = new SpeechRecognitionErrorEvent('error');
+                            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+                            recognizer.dispatchEvent(errorEvent);
+                        }
+                    });
+                };
+
+                return recognizer;
+            };
+
+            SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+            SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+            if (window.SpeechRecognition) {
+                window.SpeechRecognition = SpeechRecognitionWrapper;
+            }
+            if (window.webkitSpeechRecognition) {
+                window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+            }
+        }
+
+        interceptSpeechRecognition();
+
+        window.addEventListener('message', function(event) {
+            if (event.data) {
+                if (event.data.type === 'resolveMediaPermission') {
+                    const {promiseId, granted} = event.data;
+                    if (pendingMediaResolvers[promiseId]) {
+                        pendingMediaResolvers[promiseId](granted);
+                    }
+                }
+            }
+        });
+
+    })();
+    </script>
+    <script>
+    ((function(modelInformation) {
+        const originalFetch = window.fetch;
+        // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+        let googleLlmBaseApiUrls = [
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+        'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+        ];
+        modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+            googleLlmBaseApiUrls.push(
+            'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+            'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+            );
+        });
+        modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+            googleLlmBaseApiUrls.push(
+            'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+            'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+            );
+        });
+
+        const pendingFetchResolvers = {};
+        let nextPromiseId = 0;
+
+        function handleStringInput(input, optionsArgument) {
+            const actualUrl = input;
+            const fetchCallArgs = [actualUrl, optionsArgument];
+            const effectiveOptions = optionsArgument || {};
+            const bodyForApiKeyCheck = effectiveOptions.body;
+            const bodyForPostMessage = effectiveOptions.body;
+            return {
+                actualUrl,
+                fetchCallArgs,
+                effectiveOptions,
+                bodyForApiKeyCheck,
+                bodyForPostMessage
+            };
+        }
+
+        function handleRequestInput(input, optionsArgument) {
+            const actualUrl = input.url;
+            const fetchCallArgs = [input, optionsArgument];
+            const effectiveOptions = {
+                method: input.method,
+                headers: new Headers(input.headers)
+            };
+            let bodyForApiKeyCheck;
+            let bodyForPostMessage;
+
+            if (optionsArgument) {
+                if (optionsArgument.method)
+                    effectiveOptions.method = optionsArgument.method;
+                if (optionsArgument.headers)
+                    effectiveOptions.headers = new Headers(optionsArgument.headers);
+                if ('body' in optionsArgument) {
+                    bodyForApiKeyCheck = optionsArgument.body;
+                    bodyForPostMessage = optionsArgument.body;
+                } else {
+                    bodyForApiKeyCheck = undefined;
+                    bodyForPostMessage = input.body;
+                }
+            } else {
+                bodyForApiKeyCheck = undefined;
+                bodyForPostMessage = input.body;
+            }
+            return {
+                actualUrl,
+                fetchCallArgs,
+                effectiveOptions,
+                bodyForApiKeyCheck,
+                bodyForPostMessage
+            };
+        }
+
+        window.fetch = function(input, optionsArgument) {
+            let actualUrl;
+            let fetchCallArgs;
+            let effectiveOptions = {};
+            let bodyForApiKeyCheck;
+            let bodyForPostMessage;
+
+            if (typeof input === 'string') {
+                ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+            } else if (input instanceof Request) {
+                ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+            } else {
+                return originalFetch.apply(window, [input, optionsArgument]);
+            }
+
+            effectiveOptions.method = effectiveOptions.method || 'GET';
+            if (!effectiveOptions.headers) {
+                effectiveOptions.headers = new Headers();
+            }
+
+
+            if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+                let apiKeyIsNull = true;
+
+                const regex = new RegExp("models/([^:]+)");
+                const modelNameMatch = actualUrl.match(regex);
+                const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+                try {
+                    const urlObject = new URL(actualUrl); // Use URL object for robust parsing
+                    const apiKeyParam = urlObject.searchParams.get('key');
+                    if (apiKeyParam) {
+                        apiKeyIsNull = false;
+                    }
+                } catch (e) {
+
+                }
+
+                if (apiKeyIsNull && effectiveOptions.headers) {
+                    const h = new Headers(effectiveOptions.headers);
+                    const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+                    if (apiKeyHeaderValue) {
+                        apiKeyIsNull = false;
+                        return originalFetch.apply(window, fetchCallArgs);
+                    }
+                }
+
+                if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+                    try {
+                        const bodyData = JSON.parse(bodyForApiKeyCheck);
+                        if (bodyData && bodyData.apiKey) {
+                            apiKeyIsNull = false;
+                            return originalFetch.apply(window, fetchCallArgs);
+                        }
+                    } catch (e) {
+
+                    }
+                }
+
+                if (apiKeyIsNull) {
+                    const promiseId = nextPromiseId++;
+                    const promise = new Promise((resolve) => {
+                        pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+                            delete pendingFetchResolvers[promiseId];
+                            resolve(resolvedResponse);
+                        };
+                    });
+
+                    let serializedBodyForPostMessage;
+                    if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+                        serializedBodyForPostMessage = bodyForPostMessage;
+                    } else if (bodyForPostMessage instanceof ReadableStream) {
+                        serializedBodyForPostMessage = null;
+                    } else {
+                        try {
+                            serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+                        } catch (e) {
+                            serializedBodyForPostMessage = null;
+                        }
+                    }
+
+                    const messageOptions = {
+                        method: effectiveOptions.method,
+                        headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+                        body: serializedBodyForPostMessage
+                    };
+
+                    window.parent.postMessage({
+                        type: 'requestFetch',
+                        url: actualUrl,
+                        modelName: modelName,
+                        options: messageOptions,
+                        promiseId: promiseId,
+                    }, '*');
+
+                    return promise;
+                }
+                return originalFetch.apply(window, fetchCallArgs);
+            }
+            return originalFetch.apply(window, fetchCallArgs);
+        };
+
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'resolveFetch') {
+                const {promiseId, response} = event.data;
+                if (pendingFetchResolvers[promiseId]) {
+                    try {
+                        const reconstructedResponse = new Response(response.body, {
+                            status: response.status,
+                            statusText: response.statusText,
+                            headers: new Headers(response.headers),
+                        });
+                        pendingFetchResolvers[promiseId](reconstructedResponse);
+                    } catch (error) {
+                        pendingFetchResolvers[promiseId](new Response(null, {
+                            status: 500,
+                            statusText: "Interceptor Response Reconstruction Error"
+                        }));
+                    }
+                }
+            }
+        });
+
+    }))({
+        "textModelName": "gemini-2.5-flash-preview-09-2025",
+        "imageModelName": "imagen-4.0-generate-001",
+        "imageEditModelName": "gemini-2.5-flash-image-preview",
+        "imageTransformModelName": "gemini-2.5-flash-image-preview",
+        "videoModelName": "veo-2.0-generate-001",
+        "ttsModelName": "gemini-2.5-flash-preview-tts",
+        "deprecatedTextModelNames": ["gemini-2.0-flash", "gemini-2.5-flash-preview-04-17", "gemini-2.5-flash-preview-05-20"],
+        "deprecatedImageModelNames": ["imagen-3.0-generate-001", "imagen-3.0-generate-002"]
+    })
+    </script>
+    <script>
+    (function() {
+        const originalConsoleLog = console.log;
+        const originalConsoleError = console.error;
+
+        /**
+           * Normalizes an error event or a promise rejection reason into a structured error object.
+           * @param {*} errorEventOrReason The error object or reason.
+           * @return {object} Structured error data { message, name, stack }.
+           */
+        function getErrorObject(errorEventOrReason) {
+            if (errorEventOrReason instanceof Error) {
+                return {
+                    message: errorEventOrReason.message,
+                    name: errorEventOrReason.name,
+                    stack: errorEventOrReason.stack,
+                };
+            }
+            // Fallback for non-Error objects.
+            try {
+                return {
+                    message: JSON.stringify(errorEventOrReason),
+                    name: 'UnknownErrorType',
+                    stack: null,
+                };
+            } catch (e) {
+                return {
+                    message: String(errorEventOrReason),
+                    name: 'UnknownErrorTypeNonStringifiable',
+                    stack: null,
+                };
+            }
+        }
+
+        /**
+           * Converts an array of arguments (from log/error) into a single string.
+           * Handles Error objects specially to include their message and stack.
+           * @param {Array<*>} args - Arguments passed to console methods.
+           * @return {string} A string representation of the arguments.
+           */
+        function stringifyArgs(args) {
+            return args
+            .map((arg) => {
+                if (arg instanceof Error) {
+                    const {message, stack} = arg;
+                    return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+                }
+                if (typeof arg === 'object' && arg !== null) {
+                    try {
+                        return JSON.stringify(arg);
+                    } catch (error) {
+                        return '[Circular Object]';
+                    }
+                } else {
+                    return String(arg);
+                }
+            })
+            .join(' ');
+        }
+
+        console.log = function(...args) {
+            const logString = stringifyArgs(args);
+            window.parent.postMessage({
+                type: 'log',
+                message: logString
+            }, '*');
+            originalConsoleLog.apply(console, args);
+        };
+
+        console.error = function(...args) {
+            let errorData;
+            if (args.length > 0 && args[0] instanceof Error) {
+                const err = args[0];
+                // If the first arg is an Error, capture its details.
+                errorData = {
+                    type: 'error',
+                    source: 'CONSOLE_ERROR',
+                    ...getErrorObject(err),
+                    rawArgsString: stringifyArgs(args.slice(1)),
+                    timestamp: new Date().toISOString(),
+                };
+            } else {
+                // If not an Error object, treat all args as a general error message.
+                errorData = {
+                    type: 'error',
+                    source: 'CONSOLE_ERROR',
+                    message: stringifyArgs(args),
+                    name: 'ConsoleLoggedError',
+                    stack: null,
+                    timestamp: new Date().toISOString(),
+                };
+            }
+            window.parent.postMessage(errorData, '*');
+            originalConsoleError.apply(console, args);
+        };
+
+        // Listen for global unhandled synchronous errors.
+        window.addEventListener('error', function(event) {
+            const errorDetails = event.error ? getErrorObject(event.error) : {
+                message: event.message,
+                name: 'GlobalError',
+                stack: null,
+                filename: event.filename,
+                lineno: event.lineno,
+                colno: event.colno,
+            };
+
+            window.parent.postMessage({
+                type: 'error',
+                source: 'global',
+                ...errorDetails,
+                message: errorDetails.message || event.message,
+                timestamp: new Date().toISOString(),
+            }, '*');
+        });
+
+        // Listen for unhandled promise rejections (asynchronous errors).
+        window.addEventListener('unhandledrejection', function(event) {
+            const errorDetails = getErrorObject(event.reason);
+
+            window.parent.postMessage({
+                type: 'error',
+                source: 'unhandledrejection',
+                ...errorDetails,
+                message: errorDetails.message || 'Unhandled Promise Rejection',
+                timestamp: new Date().toISOString(),
+            }, '*');
+        });
+
+    })();
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High-Fidelity Ventilator Asynchrony Simulator v6.7</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+    body {
+        font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif
+    }
+
+    .slider-thumb::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        background: #3b82f6;
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        box-shadow: 0 0 5px rgba(0, 0, 0, .2)
+    }
+
+    .slider-thumb::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        background: #3b82f6;
+        cursor: pointer;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        box-shadow: 0 0 5px rgba(0, 0, 0, .2)
+    }/* Increased chart height for better loop visibility */
+
+    .chart-container {
+        height: 260px
+    }
+
+    .control-btn {
+        transition: all .2s ease-in-out
+    }
+
+    .control-btn.active {
+        background-color: #3b82f6;
+        color: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, .1)
+    }
+
+    .control-btn:not(.active) {
+        background-color: #fff;
+        color: #475569;
+        border: 1px solid #e2e8f0
+    }
+
+    #logBox p {
+        border-bottom: 1px solid #e2e8f0
+    }
+
+    #logBox p:last-child {
+        border-bottom: none
+    }
+
+    .debrief-correct {
+        color: #16a34a;
+    }
+
+    .debrief-incorrect {
+        color: #dc2626;
+    }
+
+    canvas {
+        image-rendering: pixelated;
+        -ms-interpolation-mode: nearest-neighbor
+    }
+
+    .metrics-panel {
+        box-shadow: 0 10px 30px rgba(2, 6, 23, .15)
+    }
+
+    #debriefModal {
+        background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .intervention-btn {
+        background-color: #fff;
+        color: #475569;
+        border: 1px solid #e2e8f0;
+        font-weight: 600;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.375rem;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .intervention-btn:hover {
+        background-color: #f1f5f9;
+    }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-7xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-8 relative overflow-hidden border border-slate-200">
+        <header class="text-center mb-6 md:mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900">Interactive Ventilator Asynchrony Simulator</h1>
+            <p class="mt-2 text-md md:text-lg text-slate-600">Advanced scalars, loops, and mechanical power metrics.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Controls -->
+            <div class="lg-col-span-1 bg-slate-50 p-6 rounded-xl border border-slate-200 flex flex-col space-y-6" id="controlsPanel">
+                <div class="space-y-3">
+                    <label class="block text-sm font-semibold text-slate-700">Ventilation Mode</label>
+                    <select id="modeSelect" class="w-full bg-white border border-slate-300 rounded-md p-2.5 text-slate-800">
+                        <option value="PC">Pressure Control</option>
+                        <option value="VC" selected="">Volume Control</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label for="patientCondition" class="block text-sm font-semibold text-slate-700">Patient Condition</label>
+                    <select id="patientCondition" class="w-full bg-white border border-slate-300 rounded-md p-2.5 text-slate-800">
+                        <option value="normal" selected="">Normal</option>
+                        <option value="obstructive">Obstructive (COPD)</option>
+                        <option value="restrictive">Restrictive (ARDS)</option>
+                    </select>
+                </div>
+
+                <div id="vcOnly" class="space-y-4">
+                    <div>
+                        <label for="vcTargetVt" class="block font-medium text-slate-700 mb-2">VC Target Vt</label>
+                        <div class="flex items-center gap-4">
+                            <input type="range" id="vcTargetVt" min="250" max="800" value="500" step="10" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                            <span id="vcTargetVtValue" class="font-semibold text-blue-600 w-24 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">500 mL</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-2" for="vcFlowPattern">VC Flow Pattern</label>
+                        <select id="vcFlowPattern" class="w-full bg-white border border-slate-300 rounded-md p-2.5 text-slate-800">
+                            <option value="ramp" selected="">Ramp (descending)</option>
+                            <option value="square">Square (constant)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-slate-800">Select Scenario</h2>
+                    <div id="asynchronyButtons" class="grid grid-cols-4 gap-2 bg-slate-100 p-1 rounded-lg">
+                        <button id="btnNone" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">Synchrony</button>
+                        <button id="btnIEE1" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">IEE 1</button>
+                        <button id="btnIEE2" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">IEE 2</button>
+                        <button id="btnDelayed1" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">Delayed Trg</button>
+                        <button id="btnAuto1" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">Auto 1</button>
+                        <button id="btnAuto2" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">Auto 2</button>
+                        <button id="btnRT1" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">RT 1</button>
+                        <button id="btnRT2" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">RT 2</button>
+                        <button id="btnRT3" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">RT 3</button>
+                        <button id="btnDT1" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">DT Early</button>
+                        <button id="btnDT2" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">DT Flow</button>
+                        <button id="btnDelayedRise1" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">Delayed Rise</button>
+                        <button id="btnFastRise1" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">Fast Rise</button>
+                        <!-- NEW: Active Expiration Scenario -->
+                        <button id="btnActiveExp" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">Active Exp</button>
+                        <!-- NEW: Delayed Cycling Scenario -->
+                        <button id="btnDelayedCycle1" class="control-btn py-2 px-1 rounded-md font-semibold focus-outline-none text-xs">Delayed Cycle</button>
+                    </div>
+                </div>
+
+                <div id="descriptionBox" class="p-4 bg-white rounded-lg border border-slate-200 text-slate-700 text-sm">
+                        Select a scenario to begin.
+                      </div>
+
+                <div class="flex items-center justify-between">
+                    <div>
+                        <label class="text-sm font-semibold text-slate-700">Esophageal Pressure (Pes)</label>
+                        <p class="text-xs text-slate-500">Toggle to show Pes &amp; Ptp tracing</p>
+                    </div>
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="togglePes" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:bg-purple-500 transition"></div>
+                        <span class="ml-3 text-sm font-medium text-slate-700">Show</span>
+                    </label>
+                </div>
+
+                <div id="causalFactors">
+                    <h2 class="text-xl font-semibold mb-3 text-slate-800">Causal Factors</h2>
+                    <div id="settingsContainer" class="space-y-4"></div>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-slate-800">Ventilator Settings</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label for="triggerSensitivity" class="block font-medium text-slate-700 mb-2">Trigger Sensitivity</label>
+                            <div class="flex items-center gap-4">
+                                <input type="range" id="triggerSensitivity" min="0.5" max="6" value="2" step="0.5" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                                <span id="triggerSensitivityValue" class="font-semibold text-blue-600 w-24 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">-2.0 cmH₂O</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="ventTi" class="block font-medium text-slate-700 mb-2">Inspiratory Time (Ti)</label>
+                            <div class="flex items-center gap-4">
+                                <input type="range" id="ventTi" min="0.6" max="2.2" value="1.0" step="0.1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                                <span id="ventTiValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">1.0 s</span>
+                            </div>
+                        </div>
+                        <div class="pc-only-setting" style="display: none;">
+                            <label for="riseTime" class="block font-medium text-slate-700 mb-2">Rise Time (PC)</label>
+                            <div class="flex items-center gap-4">
+                                <input type="range" id="riseTime" min="0.05" max="0.8" value="0.1" step="0.05" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                                <span id="riseTimeValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">0.1 s</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="respiratoryRate" class="block font-medium text-slate-700 mb-2">Respiratory Rate</label>
+                            <div class="flex items-center gap-4">
+                                <input type="range" id="respiratoryRate" min="8" max="32" value="16" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                                <span id="respiratoryRateValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">16 /min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow"></div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-slate-800">Interventions</h2>
+                    <div id="interventionButtons" class="grid grid-cols-3 gap-2">
+                        <button id="btnIncreaseSedation" class="intervention-btn">Inc Sedation</button>
+                        <button id="btnDecreaseSedation" class="intervention-btn">Dec Sedation</button>
+                        <button id="btnAddNebulizer" class="intervention-btn">Nebulizer</button>
+                        <button id="btnParalysis" class="intervention-btn">Paralysis</button>
+                        <!-- NEW: Advanced Interventions -->
+                        <button id="btnInspHold" class="intervention-btn">Insp Hold</button>
+                        <button id="btnExpHold" class="intervention-btn">Exp Hold</button>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pt-4 border-t border-slate-200">
+                    <button id="generateDebrief" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">End Scenario &amp; Debrief</button>
+                </div>
+            </div>
+
+            <!-- Graphs + Log -->
+            <div class="lg:col-span-2 relative space-y-4">
+                <div id="chartsContainer" class="space-y-3">
+                    <div class="chart-container">
+                        <canvas id="pressureChart">
+                        </canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="flowChart">
+                        </canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="volumeChart">
+                        </canvas>
+                    </div>
+                    <div id="pesRow" class="chart-container hidden">
+                        <canvas id="pesChart">
+                        </canvas>
+                    </div>
+                    <!-- NEW: Loops -->
+                    <details class="pt-4">
+                        <summary class="cursor-pointer select-none text-lg font-semibold text-slate-800">Advanced Loops</summary>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                            <div class="chart-container">
+                                <canvas id="ptpChart">
+                                </canvas>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="fvChart">
+                                </canvas>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <div id="logContainer">
+                    <h2 class="text-xl font-semibold mb-3 text-slate-800">Intervention Log</h2>
+                    <div id="logBox" class="h-36 bg-slate-50 rounded-lg p-3 overflow-y-auto text-sm text-slate-600 space-y-2 border border-slate-200">
+                        <p class="p-2">Select a scenario to begin. Make adjustments to correct the asynchrony, then click Debrief.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Metrics toggle button -->
+        <button id="metricsToggle" class="fixed bottom-6 right-6 bg-slate-900 text-white rounded-full px-4 py-2 shadow-lg hover:bg-slate-800 focus:outline-none">Show Metrics</button>
+
+        <!-- Slide-in Metrics Panel -->
+        <aside id="metricsPanel" class="metrics-panel fixed top-0 right-0 w-[320px] h-full bg-white border-l border-slate-200 transform translate-x-full transition-transform duration-300 ease-out p-5 overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900">Live Metrics</h3>
+                <button id="metricsClose" class="text-slate-500 hover:text-slate-700">✕</button>
+            </div>
+            <div class="space-y-4 text-sm">
+                <!-- UPDATED: Grid layout to fit more metrics -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">Mode</div>
+                        <div id="m_mode" class="text-slate-900 font-semibold">VC</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">Total RR</div>
+                        <div id="m_total_rr" class="text-slate-900 font-semibold">— /min</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">RC</div>
+                        <div id="m_rc" class="text-slate-900 font-semibold">0.50 s</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">Vt</div>
+                        <div id="m_vt" class="text-slate-900 font-semibold">— mL</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">VE</div>
+                        <div id="m_ve" class="text-slate-900 font-semibold">— L/min</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">PEEPtot</div>
+                        <div id="m_peeptot" class="text-slate-900 font-semibold">— cmH₂O</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">PIP</div>
+                        <div id="m_pip" class="text-slate-900 font-semibold">— cmH₂O</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">WOB (insp)</div>
+                        <div id="m_wob" class="text-slate-900 font-semibold">— J</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">R (aw)</div>
+                        <div id="m_resistance" class="text-slate-900 font-semibold">—</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                        <div class="text-slate-500">Compliance</div>
+                        <div id="m_compliance" class="text-slate-900 font-semibold">—</div>
+                    </div>
+                    <!-- NEW: Advanced Metrics -->
+                    <div class="p-3 rounded-lg bg-white border border-blue-200">
+                        <div class="text-slate-500">Energy/breath</div>
+                        <div id="m_energy" class="text-blue-700 font-semibold">— J</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-white border border-blue-200">
+                        <div class="text-slate-500">Mech. Power</div>
+                        <div id="m_mp" class="text-blue-700 font-semibold">— J/min</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-white border border-blue-200">
+                        <div class="text-slate-500">Driving ΔP</div>
+                        <div id="m_dp" class="text-blue-700 font-semibold">— cmH₂O</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-white border border-blue-200">
+                        <div class="text-slate-500">Stress Index</div>
+                        <div id="m_si" class="text-blue-700 font-semibold">—</div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h4 class="font-semibold text-slate-800 mb-2">Toggles</h4>
+                    <label class="flex items-center gap-2 text-slate-700">
+                        <input id="toggleAnnotations" type="checkbox" class="accent-blue-600" checked="">
+                         Show waveform annotations
+                    </label>
+                    <label class="flex items-center gap-2 text-slate-700">
+                        <input id="togglePesFromPanel" type="checkbox" class="accent-purple-600">
+                         Show esophageal pressure
+                    </label>
+                </div>
+
+                <div class="mt-6">
+                    <h4 class="font-semibold text-slate-800 mb-2">Notes</h4>
+                    <ul class="list-disc list-inside text-slate-600 space-y-1">
+                        <li>Metrics are calculated on the last completed breath.</li>
+                        <li>Stress Index &amp; ΔP estimated from breath profile.</li>
+                        <li>WOB = ∫ Pmus·dV (inspiratory portion).</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Debrief Modal -->
+        <div id="debriefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 transition-opacity duration-300">
+            <div class="bg-white rounded-lg shadow-xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6">
+                <div id="debriefContent"></div>
+                <button id="closeDebrief" class="mt-6 w-full bg-slate-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-slate-700 transition">Return to Main Screen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Templates for Causal Factor Sliders -->
+    <template id="templateIEE">
+        <div>
+            <label for="ieeDrive" class="block font-medium text-slate-700 mb-2">Respiratory Drive</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="ieeDrive" min="1" max="10" value="3" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="ieeDriveValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">Low</span>
+            </div>
+        </div>
+        <div>
+            <label for="ieePEEP" class="block font-medium text-slate-700 mb-2">Intrinsic PEEP</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="ieePEEP" min="0" max="15" value="8" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="ieePEEPValue" class="font-semibold text-blue-600 w-24 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">8 cmH₂O</span>
+            </div>
+        </div>
+    </template>
+
+    <!-- START OF FIX: Adding missing templates -->
+    <template id="templateDT">
+        <div>
+            <label for="dtNeuralTi" class="block font-medium text-slate-700 mb-2">Patient Neural Ti</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="dtNeuralTi" min="0.6" max="3.0" value="1.8" step="0.1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="dtNeuralTiValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">1.8 s</span>
+            </div>
+        </div>
+        <div>
+            <label for="dtDrive" class="block font-medium text-slate-700 mb-2">Respiratory Drive</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="dtDrive" min="1" max="10" value="9" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="dtDriveValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">High</span>
+            </div>
+        </div>
+    </template>
+
+    <template id="templateRiseTime">
+        <div>
+            <label for="rtDrive" class="block font-medium text-slate-700 mb-2">Respiratory Drive</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="rtDrive" min="1" max="10" value="9" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="rtDriveValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">High</span>
+            </div>
+        </div>
+    </template>
+
+    <template id="templateActiveExp">
+        <div>
+            <label for="expDrive" class="block font-medium text-slate-700 mb-2">Expiratory Muscle Drive</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="expDrive" min="1" max="10" value="8" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="expDriveValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">High</span>
+            </div>
+        </div>
+    </template>
+    <!-- END OF FIX -->
+
+    <!-- NEW: Template for Delayed Cycling -->
+    <template id="templateDelayedCycle">
+        <div>
+            <label for="dcNeuralTi" class="block font-medium text-slate-700 mb-2">Patient Neural Ti</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="dcNeuralTi" min="0.5" max="2.0" value="1.0" step="0.1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="dcNeuralTiValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">1.0 s</span>
+            </div>
+        </div>
+        <div>
+            <label for="dcExpDrive" class="block font-medium text-slate-700 mb-2">Expiratory Muscle Drive</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="dcExpDrive" min="1" max="10" value="7" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="dcExpDriveValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">High</span>
+            </div>
+        </div>
+    </template>
+
+    <template id="templateRT">
+        <div>
+            <label for="rtCoupling" class="block font-medium text-slate-700 mb-2">Sedation / Neuro-Coupling (1:1)</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="rtCoupling" min="1" max="10" value="7" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="rtCouplingValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">Strong</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Fixed entrainment 1:1; delay varies each breath.</p>
+        </div>
+    </template>
+
+    <template id="templateAuto">
+        <div>
+            <label for="autoArtifact" class="block font-medium text-slate-700 mb-2">Circuit Leak / Artifacts</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="autoArtifact" min="0" max="10" value="6" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="autoArtifactValue" class="font-semibold text-blue-600 w-20 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">High</span>
+            </div>
+        </div>
+    </template>
+
+    <template id="templateDelayed">
+        <div>
+            <label for="delayedPEEP" class="block font-medium text-slate-700 mb-2">Intrinsic PEEP</label>
+            <div class="flex items-center gap-4">
+                <input type="range" id="delayedPEEP" min="0" max="15" value="6" step="1" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer slider-thumb">
+                <span id="delayedPEEPValue" class="font-semibold text-blue-600 w-24 text-center bg-white py-1 px-2 rounded-md shadow-sm border border-slate-200">6 cmH₂O</span>
+            </div>
+        </div>
+    </template>
+
+    <script>
+    (function() {
+        'use strict';
+
+        // ----- Helpers -----
+        var raf = window.requestAnimationFrame || function(cb) {
+            return setTimeout(function() {
+                cb(performance.now());
+            }, 16);
+        };
+        var caf = window.cancelAnimationFrame || clearTimeout;
+        function $(id) {
+            return document.getElementById(id);
+        }
+        function clamp(v, min, max) {
+            return Math.max(min, Math.min(max, v));
+        }
+        function lowPass(prev, next, alpha) {
+            return prev + alpha * (next - prev);
+        }
+        function fmt(v, d) {
+            return ( Number.isFinite(v) ? v.toFixed(d) : '—') ;
+        }
+        // NEW: Moved helper functions to global scope
+        function driveLabel(v) {
+            v = +v;
+            return v < 4 ? 'Low' : (v < 8 ? 'Med' : 'High');
+        }
+        function coupleLabel(v) {
+            v = +v;
+            return v < 4 ? 'Weak' : (v < 8 ? 'Med' : 'Strong');
+        }
+        function artLabel(v) {
+            v = +v;
+            return v < 2 ? 'None' : (v < 5 ? 'Low' : (v < 8 ? 'Med' : 'High'));
+        }
+
+        // ----- DOM refs (declare only) -----
+        var buttons,
+            settingsContainer,
+            descriptionBox,
+            logBox,
+            canvases,
+            ctx,
+            modeSelect,
+            vcOnly,
+            vcTargetVt,
+            vcTargetVtValue,
+            vcFlowPattern,
+            pesRow,
+            controlsPanel,
+            debriefModal,
+            debriefContent,
+            closeDebrief,
+            metricsToggle,
+            metricsPanel,
+            metricsClose,
+            toggleAnnotations,
+            togglePesFromPanel,
+            patientCondition;
+        // METRICS:
+        var m_mode,
+            m_total_rr,
+            m_rc,
+            m_vt,
+            m_ve,
+            m_peeptot,
+            m_pip,
+            m_wob,
+            m_resistance,
+            m_compliance,
+            m_energy,
+            m_mp,
+            m_dp,
+            m_si;
+
+        // ----- Model / state -----
+        var model = {
+            R: 10,
+            C: 0.05,
+            PEEP: 5,
+            Pinsp: 15,
+            noise: 0.015
+        }; // R cmH2O·s/L, C L/cmH2O
+        var profiles = {
+            normal: {
+                R: 10,
+                C: 0.05
+            },
+            obstructive: {
+                R: 25,
+                C: 0.09
+            },
+            restrictive: {
+                R: 12,
+                C: 0.02
+            }
+        };
+        var sim = {
+            t: 0,
+            dt: 0.01,
+            // 10ms
+            inInsp: false,
+            tInsp: 0,
+            timeSinceInspEnd: 999,
+            V: 0,
+            // liters above FRC
+            display_V: 0,
+            lastEndExpPalv: model.PEEP,
+            // cmH2O
+            WOB_current: 0,
+            lastV: 0,
+            pendingTrigger: false,
+            triggerDelay: 0,
+            pendingEffort: 0,
+            rtDelay: 0.4,
+            // for reverse triggering
+            prevTCycle: 0,
+            effortDecisionMade: false,
+            isCurrentEffortStrong: false,
+            pressureLimitBreached: false,
+            breathTimestamps: [],
+            isDoubleTriggering: false,
+            doubleTriggerFiredInCycle: false,
+            asynchronySeverity: 1.0,
+            dynamicPEEP: 0,
+            currentP_insp: 0,
+
+            // NEW: Integrated from advanced sim
+            holdTime: 0,
+            holdPhase: null,
+            plateauPressure: null,
+            autoPEEPMeasured: null,
+            p01: null,
+            p01Window: 0,
+            tfdi: 0,
+            energyJ_last: 0,
+            mechPower: 0,
+            drivingPressure: null,
+            stressIndex: null
+        };
+
+        var ventMode = 'VC';
+        var asynchronyMode = 'none';
+        var annotationsOn = true;
+        var currentAsynchronyLog = '';
+        var initialSettings = {};
+        var interventionLog = [];
+
+        // buffers
+        var dataPoints = {
+            pressure: [],
+            volume: [],
+            flow: [],
+            pes: []
+        };
+        var markers = [];
+        var inspWindows = [];
+        var maxDataPoints = 600;
+
+        // descriptions and physiology
+        var descriptions = {
+            none: "<strong>Synchrony:</strong> Patient and ventilator in harmony.",
+            iee1: "<strong>Ineffective Effort 1 (Low Drive):</strong> Patient effort is too weak to overcome a normal trigger threshold.",
+            iee2: "<strong>Ineffective Effort 2 (High PEEP):</strong> Patient effort is normal, but high intrinsic PEEP prevents triggering.",
+            dt1: "<strong>Double Trigger (Early Cycling):</strong> The mechanical breath cycles to expiration too early, while the patient is still inspiring, causing a second stacked breath.",
+            dt2: "<strong>Double Trigger 2 (Flow Starvation, VC):</strong> Patient's high drive is not met by the set flow in VC, causing a second effort.",
+            rt1: "<strong>Reverse Trigger 1 (Early):</strong> A machine breath induces a reflex patient effort shortly after inspiration begins.",
+            rt2: "<strong>Reverse Trigger 2 (Late-Cycle):</strong> The reflex patient effort occurs near the end of the machine breath.",
+            rt3: "<strong>Reverse Trigger 3 (Expiratory):</strong> The reflex patient effort occurs immediately after cycling to expiration, triggering a premature new breath.",
+            auto1: "<strong>Auto Trigger 1 (Leak):</strong> Breaths triggered by a significant circuit leak.",
+            auto2: "<strong>Auto Trigger 2 (Cardiogenic):</strong> Rhythmic cardiac oscillations are sufficient to trigger the ventilator.",
+            delayed1: "<strong>Delayed Trigger 1 (High PEEP):</strong> Effort is delayed by high intrinsic PEEP.",
+            delayedRise1: "<strong>Delayed Rise Time (PC):</strong> The ventilator pressure rises too slowly. With high patient drive, this causes 'flow starvation' early in the breath, seen as a 'scoop' in the pressure waveform.",
+            fastRise1: "<strong>Fast Rise Time (PC):</strong> The ventilator pressure rises too quickly, causing an initial 'overshoot' or 'spike' in pressure.",
+            // NEW:
+            activeexp: "<strong>Active Expiration:</strong> Patient actively exhales during expiration, causing a characteristic 'spike' in the expiratory flow waveform and a rise in airway pressure.",
+            // NEW:
+            delayedcycle1: "<strong>Delayed Cycling:</strong> The ventilator's inspiratory time is set much longer than the patient's neural inspiratory time. The patient actively exhales against the still-inflating ventilator, causing a pressure spike and 'active exhalation' appearance during the inspiratory phase."
+        };
+
+        var physiologyLogs = {
+            none: "Physiology: <strong>Synchrony</strong>.",
+            iee1: "Physiology: <strong>Ineffective Effort</strong> due to low respiratory drive.",
+            iee2: "Physiology: <strong>Ineffective Effort</strong> due to high intrinsic PEEP.",
+            dt1: "Physiology: <strong>Double Trigger</strong> due to early cycling.",
+            dt2: "Physiology: <strong>Double Trigger</strong> due to Flow Starvation (Very high drive in VC).",
+            rt1: "Physiology: <strong>Reverse Trigger (Early)</strong> from strong, rapid neuro-coupling.",
+            rt2: "Physiology: <strong>Reverse Trigger (Late)</strong> from strong, delayed neuro-coupling.",
+            rt3: "Physiology: <strong>Reverse Trigger (Expiratory)</strong> from strong neuro-coupling.",
+            auto1: "Physiology: <strong>Auto Trigger</strong> from high circuit leak/artifact.",
+            auto2: "Physiology: <strong>Auto Trigger</strong> from cardiogenic oscillations.",
+            delayed1: "Physiology: <strong>Delayed Trigger</strong> from high intrinsic PEEP.",
+            delayedRise1: "Physiology: <strong>Delayed Rise Time</strong> (Flow Starvation) from slow pressure ramp in PC mode.",
+            fastRise1: "Physiology: <strong>Fast Rise Time</strong> (Pressure Overshoot) from fast pressure ramp in PC mode.",
+            // NEW:
+            activeexp: "Physiology: <strong>Active Expiration</strong> due to expiratory muscle recruitment.",
+            // NEW:
+            delayedcycle1: "Physiology: <strong>Delayed Cycling</strong> due to Vent Ti >> Neural Ti."
+        };
+
+        // ----- Layout / canvas -----
+        function setupCanvases() {
+            var dpr = window.devicePixelRatio || 1;
+            Object.keys(canvases).forEach(function(key) {
+                var canvas = canvases[key];
+                if (!canvas)
+                    return;
+                var parent = canvas.parentElement;
+                var rect = parent.getBoundingClientRect();
+                var c = canvas.getContext('2d');
+                var w = Math.max(1, Math.floor(rect.width * dpr));
+                var h = Math.max(1, Math.floor(rect.height * dpr));
+                canvas.width = w;
+                canvas.height = h;
+                canvas.style.width = rect.width + 'px';
+                canvas.style.height = rect.height + 'px';
+                c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            });
+            maxDataPoints = Math.max(400, canvases.pressure.clientWidth | 0);
+        }
+
+        // ----- UI helpers -----
+        function addToLog(msg) {
+            if (logBox.childElementCount > 60)
+                logBox.removeChild(logBox.lastChild);
+            var p = document.createElement('p');
+            var time = new Date().toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            p.className = 'p-2';
+            p.innerHTML = '<span class="font-semibold text-slate-500 mr-2">[' + time + ']</span> ' + msg;
+            logBox.insertBefore(p, logBox.firstChild);
+        }
+
+        function updateSliderLabels() {
+            // function driveLabel(v){ v=+v; return v<4?'Low':(v<8?'Med':'High'); } // MOVED
+            // function coupleLabel(v){ v=+v; return v<4?'Weak':(v<8?'Med':'Strong'); } // MOVED
+            // function artLabel(v){ v=+v; return v<2?'None':(v<5?'Low':(v<8?'Med':'High')); } // MOVED
+            var tsEl = $('triggerSensitivityValue'),
+                tiEl = $('ventTiValue'),
+                rrEl = $('respiratoryRateValue'),
+                rtEl = $('riseTimeValue');
+            if (tsEl)
+                tsEl.textContent = '-' + (+$('triggerSensitivity').value).toFixed(1) + ' cmH₂O';
+            if (tiEl)
+                tiEl.textContent = (+$('ventTi').value).toFixed(1) + ' s';
+            if (rrEl)
+                rrEl.textContent = $('respiratoryRate').value + ' /min';
+            if (rtEl)
+                rtEl.textContent = (+$('riseTime').value).toFixed(2) + ' s';
+
+            var ieeDriveSlider = $('ieeDrive'),
+                ieePEEPSlider = $('ieePEEP');
+            if (ieeDriveSlider && $('ieeDriveValue'))
+                $('ieeDriveValue').textContent = driveLabel(ieeDriveSlider.value);
+            if (ieePEEPSlider && $('ieePEEPValue'))
+                $('ieePEEPValue').textContent = ieePEEPSlider.value + ' cmH₂O';
+
+            var dtNeuralTiSlider = $('dtNeuralTi'),
+                dtDriveSlider = $('dtDrive');
+            if (dtNeuralTiSlider && $('dtNeuralTiValue'))
+                $('dtNeuralTiValue').textContent = (+dtNeuralTiSlider.value).toFixed(1) + ' s';
+            if (dtDriveSlider && $('dtDriveValue'))
+                $('dtDriveValue').textContent = driveLabel(dtDriveSlider.value);
+
+            var rtDriveSlider = $('rtDrive');
+            if (rtDriveSlider && $('rtDriveValue'))
+                $('rtDriveValue').textContent = driveLabel(rtDriveSlider.value);
+
+            // NEW: Active Exp
+            var expDriveSlider = $('expDrive');
+            if (expDriveSlider && $('expDriveValue'))
+                $('expDriveValue').textContent = driveLabel(expDriveSlider.value);
+
+            // NEW: Delayed Cycle
+            var dcNeuralTiSlider = $('dcNeuralTi'),
+                dcExpDriveSlider = $('dcExpDrive');
+            if (dcNeuralTiSlider && $('dcNeuralTiValue'))
+                $('dcNeuralTiValue').textContent = (+dcNeuralTiSlider.value).toFixed(1) + ' s';
+            if (dcExpDriveSlider && $('dcExpDriveValue'))
+                $('dcExpDriveValue').textContent = driveLabel(dcExpDriveSlider.value);
+
+            var rtCouplingSlider = $('rtCoupling');
+            if (rtCouplingSlider && $('rtCouplingValue'))
+                $('rtCouplingValue').textContent = coupleLabel(rtCouplingSlider.value);
+
+            var autoArtifactSlider = $('autoArtifact');
+            if (autoArtifactSlider && $('autoArtifactValue'))
+                $('autoArtifactValue').textContent = artLabel(autoArtifactSlider.value);
+
+            var delayedPEEPSlider = $('delayedPEEP');
+            if (delayedPEEPSlider && $('delayedPEEPValue'))
+                $('delayedPEEPValue').textContent = delayedPEEPSlider.value + ' cmH₂O';
+
+            if (vcTargetVt)
+                vcTargetVtValue.textContent = vcTargetVt.value + ' mL';
+        }
+
+        function resetSimulation() {
+            sim.t = 0;
+            sim.inInsp = false;
+            sim.tInsp = 0;
+            sim.V = 0;
+            sim.display_V = 0;
+            sim.WOB_current = 0;
+            sim.lastV = 0;
+            sim.lastEndExpPalv = model.PEEP;
+            sim.pendingTrigger = false;
+            sim.triggerDelay = 0;
+            sim.pendingEffort = 0;
+            sim.rtDelay = 0.45;
+            sim.prevTCycle = 0;
+            sim.effortDecisionMade = false;
+            sim.isCurrentEffortStrong = false;
+            sim.pressureLimitBreached = false;
+            sim.breathTimestamps = [];
+            sim.isDoubleTriggering = false;
+            sim.doubleTriggerFiredInCycle = false;
+            sim.asynchronySeverity = 1.0;
+            sim.dynamicPEEP = 0;
+            sim.currentP_insp = 0;
+
+            // NEW: Reset advanced states
+            sim.holdTime = 0;
+            sim.holdPhase = null;
+            sim.plateauPressure = null;
+            sim.autoPEEPMeasured = null;
+            sim.p01 = null;
+            sim.p01Window = 0;
+            sim.tfdi = 0;
+            sim.energyJ_last = 0;
+            sim.mechPower = 0;
+            sim.drivingPressure = null;
+            sim.stressIndex = null;
+
+            dataPoints.pressure.length = 0;
+            dataPoints.volume.length = 0;
+            dataPoints.flow.length = 0;
+            dataPoints.pes.length = 0;
+            markers.length = 0;
+            inspWindows.length = 0;
+            interventionLog = [];
+
+            prevPaw = model.PEEP;
+            prevFlow = 0;
+            prevVol = 0;
+            prevPes = -2;
+            pesPrev = -2;
+        }
+
+        // ----- Mode switching -----
+        var logMessages = {
+            triggerSensitivity: (v) => `Trigger sensitivity set to -${(+v).toFixed(1)} cmH₂O.`,
+            ventTi: (v) => `Ti set to ${(+v).toFixed(1)} s.`,
+            riseTime: (v) => `Rise Time (PC) set to ${(+v).toFixed(2)} s.`,
+            respiratoryRate: (v) => `RR set to ${parseInt(v, 10)}/min.`,
+            ieeDrive: (v) => `Intervention: Drive set to ${driveLabel(+v)}.`,
+            ieePEEP: (v) => `Intervention: Intrinsic PEEP set to ${v} cmH₂O.`,
+            dtNeuralTi: (v) => `Intervention: Neural Ti set to ${(+v).toFixed(1)} s.`,
+            dtDrive: (v) => `Intervention: Drive set to ${driveLabel(+v)}.`,
+            rtDrive: (v) => `Intervention: Drive set to ${driveLabel(+v)}.`,
+            expDrive: (v) => `Intervention: Expiratory Drive set to ${driveLabel(+v)}.`,
+            // NEW
+            // NEW:
+            dcNeuralTi: (v) => `Intervention: Neural Ti set to ${(+v).toFixed(1)} s.`,
+            dcExpDrive: (v) => `Intervention: Expiratory Drive set to ${driveLabel(+v)}.`,
+            rtCoupling: (v) => `Intervention: Neuro-coupling set to ${coupleLabel(+v)}.`,
+            autoArtifact: (v) => `Intervention: Artifact set to ${artLabel(+v)}.`,
+            delayedPEEP: (v) => `Intervention: Intrinsic PEEP set to ${v} cmH₂O.`,
+            vcTargetVt: (v) => `VC target Vt = ${v} mL.`,
+            vcFlowPattern: (v) => `VC flow pattern = ${v === 'ramp' ? 'Ramp' : 'Square'}.`
+        };
+
+        function bindSliders() {
+            ['triggerSensitivity', 'ventTi', 'respiratoryRate', 'vcTargetVt', 'riseTime'].forEach(function(k) {
+                var el = $(k);
+                if (!el)
+                    return;
+                el.addEventListener('input', function() {
+                    updateSliderLabels();
+                    if (logMessages[k])
+                        addToLog(logMessages[k](el.value));
+
+                    // NEW: Check for RR change to solve Auto-PEEP
+                    if (k === 'respiratoryRate') {
+                        if (asynchronyMode === 'iee2' || asynchronyMode === 'delayed1') {
+                            const currentRR = +el.value;
+                            if (currentRR < initialSettings.respiratoryRate) {
+                                const sliderId = (asynchronyMode === 'iee2') ? 'ieePEEP' : 'delayedPEEP';
+                                const slider = $(sliderId);
+                                if (slider) {
+                                    // Reduce PEEP slider proportionally to RR reduction
+                                    const rrChange = initialSettings.respiratoryRate - currentRR;
+                                    const initialPEEP = (asynchronyMode === 'iee2') ? initialSettings.ieePEEP : initialSettings.delayedPEEP;
+                                    slider.value = Math.max(0, initialPEEP - (rrChange * 0.75)); // 0.75 cmH2O reduction per 1 RR drop
+                                    slider.dispatchEvent(new Event('input')); // Update UI and log
+                                    addToLog(`Log: Lower RR reduced intrinsic PEEP to ${(+slider.value).toFixed(1)}.`);
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+            $('vcFlowPattern').addEventListener('change', function() {
+                updateSliderLabels();
+                // FIX: Corrected syntax error from logMessages[vcFlowPattern(this.value)) to logMessages.vcFlowPattern(this.value)
+                addToLog(logMessages.vcFlowPattern(this.value));
+            });
+        }
+
+        function bindTemplateSliders() {
+            settingsContainer.querySelectorAll('input[type="range"]').forEach(el => {
+                const k = el.id;
+                el.addEventListener('input', function() {
+                    updateSliderLabels();
+                    if (logMessages[k]) {
+                        addToLog(logMessages[k](el.value));
+                    }
+                });
+            });
+        }
+
+        function captureInitialSettings() {
+            initialSettings = {
+                mode: ventMode,
+                asynchrony: asynchronyMode,
+                triggerSensitivity: +$('triggerSensitivity').value,
+                ventTi: +$('ventTi').value,
+                riseTime: +$('riseTime').value,
+                respiratoryRate: +$('respiratoryRate').value,
+                ieeDrive: $('ieeDrive') ? +$('ieeDrive').value : null,
+                ieePEEP: $('ieePEEP') ? +$('ieePEEP').value : null,
+                dtNeuralTi: $('dtNeuralTi') ? +$('dtNeuralTi').value : null,
+                dtDrive: $('dtDrive') ? +$('dtDrive').value : null,
+                rtDrive: $('rtDrive') ? +$('rtDrive').value : null,
+                expDrive: $('expDrive') ? +$('expDrive').value : null,
+                // NEW
+                // NEW:
+                dcNeuralTi: $('dcNeuralTi') ? +$('dcNeuralTi').value : null,
+                dcExpDrive: $('dcExpDrive') ? +$('dcExpDrive').value : null,
+
+                rtCoupling: $('rtCoupling') ? +$('rtCoupling').value : null,
+                autoArtifact: $('autoArtifact') ? +$('autoArtifact').value : null,
+                delayedPEEP: $('delayedPEEP') ? +$('delayedPEEP').value : null,
+                vcFlowPattern: $('vcFlowPattern') ? $('vcFlowPattern').value : null,
+                patientCondition: patientCondition ? patientCondition.value : null,
+                paralysis: false // NEW: Track paralysis state
+            };
+        }
+
+        const scenarioSettings = {
+            none: {},
+            iee1: {
+                ieeDrive: 2,
+                ieePEEP: 5
+            },
+            iee2: {
+                ieeDrive: 5,
+                ieePEEP: 12
+            },
+            dt1: {
+                dtNeuralTi: 1.8,
+                dtDrive: 9,
+                ventTi: 0.6
+            },
+            dt2: {
+                dtNeuralTi: 1.2,
+                dtDrive: 10,
+                vcFlowPattern: 'square',
+                mode: 'VC'
+            },
+            rt1: {
+                rtCoupling: 7
+            },
+            rt2: {
+                rtCoupling: 7
+            },
+            rt3: {
+                rtCoupling: 8
+            },
+            auto1: {
+                autoArtifact: 7,
+                triggerSensitivity: 0.5
+            },
+            auto2: {
+                triggerSensitivity: 0.5
+            },
+            delayed1: {
+                delayedPEEP: 10
+            },
+            delayedRise1: {
+                mode: 'PC',
+                riseTime: 0.7,
+                rtDrive: 9
+            },
+            fastRise1: {
+                mode: 'PC',
+                riseTime: 0.05,
+                rtDrive: 5
+            },
+            // NEW:
+            activeexp: {
+                expDrive: 8
+            },
+            // NEW:
+            delayedcycle1: {
+                ventTi: 2.0,
+                dcNeuralTi: 1.0,
+                dcExpDrive: 7
+            }
+        };
+
+
+        function setAsynchrony(modeKey) {
+            asynchronyMode = modeKey;
+            Object.keys(buttons).forEach(k => buttons[k] && buttons[k].classList.remove('active'));
+            buttons[modeKey]?.classList.add('active');
+
+            descriptionBox.innerHTML = descriptions[modeKey] || '';
+            const logMsg = physiologyLogs[modeKey] || physiologyLogs.none;
+            if (logMsg !== currentAsynchronyLog) {
+                addToLog(logMsg);
+                currentAsynchronyLog = logMsg;
+            }
+
+            // Reset main sliders to default
+            $('triggerSensitivity').value = 2;
+            $('ventTi').value = 1.0;
+            $('riseTime').value = 0.1;
+            $('respiratoryRate').value = 16;
+            $('vcTargetVt').value = 500;
+            $('vcFlowPattern').value = 'ramp';
+
+            settingsContainer.innerHTML = '';
+            var tid = null;
+            if (modeKey.startsWith('iee'))
+                tid = 'templateIEE';
+            if (modeKey.startsWith('dt'))
+                tid = 'templateDT';
+            if (modeKey.startsWith('rt'))
+                tid = 'templateRT';
+            if (modeKey.startsWith('auto'))
+                tid = 'templateAuto';
+            if (modeKey.startsWith('delayed'))
+                tid = 'templateDelayed';
+            if (modeKey.startsWith('delayedRise') || modeKey.startsWith('fastRise'))
+                tid = 'templateRiseTime';
+            if (modeKey.startsWith('activeexp'))
+                tid = 'templateActiveExp'; // NEW
+            if (modeKey.startsWith('delayedcycle'))
+                tid = 'templateDelayedCycle'; // NEW
+            if (tid) {
+                settingsContainer.appendChild(document.getElementById(tid).content.cloneNode(true));
+            }
+
+            const specificSettings = scenarioSettings[modeKey];
+            if (specificSettings) {
+                if (specificSettings.mode) {
+                    modeSelect.value = specificSettings.mode;
+                    modeSelect.dispatchEvent(new Event('change'));
+                }
+                for (const key in specificSettings) {
+                    if (key === 'mode')
+                        continue;
+                    const el = $(key);
+                    if (el) {
+                        el.value = specificSettings[key];
+                    }
+                }
+            }
+
+            bindTemplateSliders();
+            updateSliderLabels();
+            resetSimulation();
+            captureInitialSettings();
+        }
+
+        // ----- Patient effort & Pes -----
+        var pesPrev = -2;
+        function neuralPmus(tCycle) {
+            var Ti_set = +$('ventTi').value || 1.0;
+            var P = 0;
+            var rr = +$('respiratoryRate').value || 16;
+            var cycle = 60 / rr;
+
+            var effectiveTCycle = tCycle;
+            if (asynchronyMode.startsWith('dt')) {
+                effectiveTCycle = (tCycle + 0.1) % cycle;
+            }
+
+            // NEW: Paralysis check
+            if (asynchronyMode === 'paralyzed') {
+                return 0; // No patient effort
+            }
+
+            if (asynchronyMode === 'none') {
+                if (effectiveTCycle < 0.9 * Ti_set) {
+                    var x = Math.min(1, effectiveTCycle / (0.9 * Ti_set));
+                    P = -8 * Math.sin(x * Math.PI);
+                }
+            } else if (asynchronyMode.startsWith('iee')) {
+                if (effectiveTCycle > cycle / 2 && effectiveTCycle < cycle * 0.8) {
+                    var driveSlider = $('ieeDrive');
+                    var drive = driveSlider ? +driveSlider.value : 3;
+                    var effortDuration = 0.4;
+                    var timeInEffort = effectiveTCycle - (cycle / 2);
+                    if (timeInEffort > 0 && timeInEffort < effortDuration) {
+                        P = -drive * Math.sin((timeInEffort / effortDuration) * Math.PI);
+                    }
+                }
+            } else if (asynchronyMode.startsWith('dt')) {
+                var driveSlider = $('dtDrive');
+                var neuralTiSlider = $('dtNeuralTi');
+                var TiN = neuralTiSlider ? +neuralTiSlider.value : 1.8;
+                var drive = driveSlider ? +driveSlider.value : 9;
+                if (asynchronyMode === 'dt2') {
+                    drive = 10;
+                    TiN = 1.2;
+                }
+                if (effectiveTCycle < TiN) {
+                    var x2 = effectiveTCycle / TiN;
+                    P = -(6 + 1.2 * drive) * Math.sin(x2 * Math.PI);
+                }
+            } else if (asynchronyMode.startsWith('auto')) {
+                if (asynchronyMode === 'auto2') {
+                    const freq = 1.2; // Hz (≈72 bpm)
+                    const amp = 0.8;
+                    P = -amp * Math.sin(sim.t * 2 * Math.PI * freq);
+                } else {
+                    const artSlider = $('autoArtifact');
+                    const art = artSlider ? +artSlider.value : 6;
+                    const amp = Math.min(1, art / 10) * 1.0;
+                    const freq = 2.0;
+                    // NEW: Make auto1 (leak) spiky and random, not a sine wave
+                    if (Math.random() < (art / 70)) {
+                        // % chance of a spike based on slider
+                        P = -(Math.random() * art / 4 + 0.5); // Random amplitude spike
+                    } else {
+                        P = (Math.random() - 0.5) * 0.4; // baseline noise
+                    }
+                }
+            } else if (asynchronyMode.startsWith('delayed') && asynchronyMode !== 'delayedRise1') {
+                // NEW: Logic for Delayed Trigger. Effort starts mid-expiration, triggers late.
+                if (effectiveTCycle > cycle / 2 && effectiveTCycle < (cycle * 0.95)) {
+                    // Start effort mid-expiration
+                    var drive = 8; // Strong drive
+                    var effortDuration = 0.6;
+                    var timeInEffort = effectiveTCycle - (cycle / 2);
+                    if (timeInEffort > 0 && timeInEffort < effortDuration) {
+                        P = -drive * Math.sin((timeInEffort / effortDuration) * Math.PI);
+                    }
+                }
+            } else if (asynchronyMode.startsWith('rt')) {
+                if (asynchronyMode === 'rt3' && sim.timeSinceInspEnd > 0.1 && sim.timeSinceInspEnd < 0.4) {
+                    var couplingSlider = $('rtCoupling');
+                    var coupling = couplingSlider ? +couplingSlider.value : 7;
+                    P = -coupling;
+                } else {
+                    P = 0;
+                }
+            } else if (asynchronyMode === 'delayedRise1') {
+                var driveSlider = $('rtDrive');
+                var drive = driveSlider ? +driveSlider.value : 9;
+                var TiN = Ti_set * 0.9;
+                if (effectiveTCycle < TiN) {
+                    var x_rise = effectiveTCycle / TiN;
+                    P = -(4 + 1.2 * drive) * Math.sin(x_rise * Math.PI);
+                }
+            } else if (asynchronyMode === 'fastRise1') {
+                var driveSlider = $('rtDrive');
+                var drive = driveSlider ? +driveSlider.value : 5;
+                var TiN = Ti_set * 0.9;
+                if (effectiveTCycle < TiN) {
+                    var x_rise = effectiveTCycle / TiN;
+                    P = -(4 + 1.2 * drive) * Math.sin(x_rise * Math.PI);
+                }
+
+            } else // NEW: Active Expiration Logic
+            if (asynchronyMode === 'activeexp') {
+                var expDrive = +($('expDrive')?.value) || 8;
+                // Normal inspiratory effort
+                if (effectiveTCycle < 0.9 * Ti_set) {
+                    var x = Math.min(1, effectiveTCycle / (0.9 * Ti_set));
+                    P = -8 * Math.sin(x * Math.PI);
+                }
+                // Active expiratory effort (positive Pmus)
+                if (tCycle > Ti_set && tCycle < (Ti_set + 0.5)) {
+                    P += (expDrive * 1.2);
+                }
+
+            } else // NEW: Delayed Cycling Logic
+            if (asynchronyMode === 'delayedcycle1') {
+                var TiN_slider = $('dcNeuralTi');
+                var expDrive_slider = $('dcExpDrive');
+                var TiN = TiN_slider ? +TiN_slider.value : 1.0;
+                var expDrive = expDrive_slider ? +expDrive_slider.value : 7;
+
+                // Inspiratory effort
+                if (effectiveTCycle < TiN) {
+                    var x = effectiveTCycle / TiN;
+                    P = -12 * Math.sin(x * Math.PI); // Strong inspiratory effort
+                }
+
+                else // Expiratory effort (positive Pmus) during vent inspiration
+                if (effectiveTCycle > TiN && effectiveTCycle < Ti_set) {
+                    P = expDrive * 1.5; // Strong expiratory effort
+                }
+            }
+
+            if (asynchronyMode.startsWith('dt') || asynchronyMode.startsWith('rt') || asynchronyMode.startsWith('auto') || asynchronyMode.startsWith('delayed') || asynchronyMode.startsWith('delayedcycle')) {
+                P *= sim.asynchronySeverity;
+            }
+            return P;
+        }
+
+        function pesFromPmus(Pmus) {
+            var target = 0.6 * Pmus + (-2);
+            pesPrev = lowPass(pesPrev, target, 0.18);
+            return pesPrev;
+        }
+
+        // ----- Simulation step -----
+        var prevPaw = model.PEEP,
+            prevFlow = 0,
+            prevVol = 0,
+            prevPes = -2;
+
+        function step() {
+            // FIX: Declare and initialize Paw and Flow
+            let Paw = model.PEEP;
+            let Flow = 0;
+
+            // NEW: Hold Maneuver Logic
+            if (sim.holdTime > 0) {
+                sim.holdTime -= sim.dt;
+                if (sim.holdPhase === 'insp') {
+                    // During insp hold, flow is 0. Paw equilibrates to Pplat.
+                    Flow = 0;
+                    var Palv = model.PEEP + (sim.V / model.C);
+                    // Pplat is the alveolar pressure.
+                    sim.plateauPressure = Palv;
+                    Paw = Palv; // Assigned
+                } else if (sim.holdPhase === 'exp') {
+                    // During exp hold, flow is 0. Paw equilibrates to auto-PEEP.
+                    Flow = 0;
+                    var Palv_total_exp = model.PEEP + sim.dynamicPEEP + (sim.V / model.C);
+                    sim.autoPEEPMeasured = Palv_total_exp; // Total PEEP
+                    Paw = Palv_total_exp; // Assigned
+                }
+                // If holdPhase is null, Paw remains model.PEEP and Flow remains 0 (from initialization)
+
+                if (sim.holdTime <= 0) {
+                    sim.holdTime = 0;
+                    if (sim.holdPhase === 'insp' && sim.plateauPressure != null) {
+                        addToLog(`Insp Hold: Pplat = ${fmt(sim.plateauPressure, 0)} cmH₂O.`);
+                        sim.drivingPressure = Math.max(0, sim.plateauPressure - sim.lastEndExpPalv);
+                        addToLog(`Driving Pressure (ΔP) = ${fmt(sim.drivingPressure, 0)} cmH₂O.`);
+                    }
+                    if (sim.holdPhase === 'exp' && sim.autoPEEPMeasured != null) {
+                        addToLog(`Exp Hold: PEEPtot = ${fmt(sim.autoPEEPMeasured, 0)} cmH₂O.`);
+                    }
+                    sim.holdPhase = null;
+                }
+            } else {
+                // --- Regular sim step ---
+                if (patientCondition) {
+                    var profKey = patientCondition.value || 'normal';
+                    if (profiles[profKey]) {
+                        model.R = profiles[profKey].R;
+                        model.C = profiles[profKey].C;
+                    }
+                }
+                var R = model.R,
+                    C = model.C,
+                    PEEP = model.PEEP,
+                    Pinsp = model.Pinsp;
+                var rr = +$('respiratoryRate').value || 16;
+                var Ti = +$('ventTi').value || 1.0;
+                var trig = +$('triggerSensitivity').value || 2.0;
+                var cycle = 60 / rr;
+                var tCycle = sim.t % cycle;
+                var Pmus = neuralPmus(tCycle);
+                var intrinsic = 0;
+
+                if (asynchronyMode.startsWith('iee')) {
+                    var PEEPSlider = $('ieePEEP');
+                    if (PEEPSlider)
+                        intrinsic = +PEEPSlider.value;
+                }
+                if (asynchronyMode === 'delayed1') {
+                    var delayedPEEPSlider = $('delayedPEEP');
+                    if (delayedPEEPSlider)
+                        intrinsic = +delayedPEEPSlider.value;
+                }
+
+                if (asynchronyMode.startsWith('rt') && sim.inInsp) {
+                    if (sim.tInsp > sim.rtDelay) {
+                        var couplingSlider = $('rtCoupling');
+                        var coupling = couplingSlider ? +couplingSlider.value : 7;
+                        if (ventMode === 'PC') {
+                            coupling *= 1.5;
+                        }
+                        Pmus += -coupling;
+                        if (!sim._rtMarked) {
+                            markers.push({
+                                index: dataPoints.pressure.length,
+                                type: 'patient_trigger'
+                            });
+                            sim._rtMarked = true;
+                        }
+                    }
+                }
+
+                var Pes = pesFromPmus(Pmus);
+                var Palv_total = PEEP + intrinsic + (sim.V / C);
+                var isNewCycle = (tCycle < sim.prevTCycle);
+                sim.prevTCycle = tCycle;
+
+                if (!sim.inInsp) {
+                    let triggerNow = false;
+                    let isPatientTrigger = false;
+
+                    const effortMagnitude = -Pmus;
+                    const triggerLoad = trig + intrinsic + sim.dynamicPEEP;
+                    const canTrigger = (effortMagnitude >= triggerLoad);
+
+                    if (canTrigger) {
+                        isPatientTrigger = true;
+                        triggerNow = true;
+                    } else if (isNewCycle) {
+                        triggerNow = true;
+                        isPatientTrigger = false;
+                    }
+
+                    if (triggerNow) {
+                        startInspiration(isPatientTrigger);
+                    }
+                }
+
+                // Paw = PEEP; // Already initialized at top
+                // Flow = 0; // Already initialized at top
+                if (sim.inInsp) {
+                    if (ventMode === 'PC') {
+                        var P_target_insp = Pinsp;
+                        var riseTime = +$('riseTime').value || 0.1;
+                        var alpha = 1 - Math.exp(-sim.dt / (riseTime / 2.2));
+
+                        if (asynchronyMode === 'fastRise1' && sim.tInsp < 0.01) {
+                            sim.currentP_insp = P_target_insp * 1.40; // 40% overshoot
+                        } else {
+                            sim.currentP_insp = lowPass(sim.currentP_insp, P_target_insp, alpha);
+                        }
+
+                        Paw = PEEP + sim.currentP_insp;
+                        Flow = (Paw - Palv_total - Pmus) / R;
+
+                    } else {
+                        // Volume Control
+                        var VtTarget_L = (+$('vcTargetVt').value || 500) / 1000;
+                        var pattern = $('vcFlowPattern').value;
+                        var avgFlow = VtTarget_L / Math.max(0.05, Ti);
+                        if (pattern === 'ramp') {
+                            var peakFlow = 2 * avgFlow;
+                            var phi = clamp(1 - (sim.tInsp / Math.max(0.001, Ti)), 0, 1);
+                            Flow = peakFlow * phi;
+                        } else {
+                            Flow = avgFlow;
+                        }
+                        Paw = Palv_total + R * Flow - Pmus;
+                    }
+
+                    var Pmax = 40;
+                    if (Paw > Pmax) {
+                        if (!sim.pressureLimitBreached) {
+                            sim.pressureLimitBreached = true;
+                            addToLog(`Pressure limit of ${Pmax} cmH₂O reached.`);
+                        }
+                        Paw = Pmax;
+                        Flow = 0;
+                    }
+
+                    sim.tInsp += sim.dt;
+
+                    if (sim.inInsp && sim.tInsp >= Ti) {
+                        endInspiration();
+                        if (asynchronyMode.startsWith('dt') && !sim.isDoubleTriggering) {
+                            var driveSlider = $('dtDrive');
+                            var neuralTiSlider = $('dtNeuralTi');
+                            var TiN = neuralTiSlider ? +neuralTiSlider.value : 1.8;
+                            var drive = driveSlider ? +driveSlider.value : 9;
+                            if ((tCycle < TiN) && drive >= 6 && sim.asynchronySeverity > 0.2) {
+                                sim.isDoubleTriggering = true;
+                                startInspiration(true);
+                                addToLog("Double trigger event: second breath initiated.");
+                            }
+                        }
+                    }
+                } else {
+                    sim.isDoubleTriggering = false;
+                    var palvExp = intrinsic + sim.dynamicPEEP + (sim.V / C);
+                    Flow = -(palvExp + Pmus) / R;
+                    Flow += (Math.random() - 0.5) * model.noise;
+                }
+            } // End of main sim logic (not in hold)
+
+            var Vprev = sim.V;
+            var deliveredFlow = Flow;
+            if (asynchronyMode === 'auto1' && Flow > 0) {
+                var artSlider = $('autoArtifact');
+                var artVal = artSlider ? +artSlider.value : 0;
+                var leakFrac = Math.min(0.8, (artVal / 10) * 0.8);
+                deliveredFlow = Flow * (1 - leakFrac);
+            }
+            sim.V += deliveredFlow * sim.dt;
+            if (!sim.inInsp && sim.V < 0.0001)
+                sim.V = 0;
+
+            if (!sim.inInsp) {
+                var targetPEEP = sim.V / C;
+                sim.dynamicPEEP = sim.dynamicPEEP + 0.1 * (targetPEEP - sim.dynamicPEEP);
+                sim.lastEndExpPalv = PEEP + intrinsic + sim.dynamicPEEP;
+                var justCrossedZero = (Math.sign(prevFlow) < 0 && Math.sign(Flow) >= 0);
+                if (justCrossedZero) {
+                    sim.lastEndExpPalv = PEEP + intrinsic + sim.dynamicPEEP;
+                }
+            }
+
+            if (sim.inInsp) {
+                var dV = sim.V - Vprev;
+                if (dV > 0)
+                    sim.WOB_current += Math.max(0, -Pmus) * dV;
+            }
+
+            var pressureSm = lowPass(prevPaw, Paw, 0.7);
+            var flowSm = lowPass(prevFlow, Flow, 0.5);
+            var volSm = lowPass(prevVol, sim.V, 0.5);
+            var pesSm = lowPass(prevPes, Pes, 0.4);
+
+            prevPaw = pressureSm;
+            prevFlow = flowSm;
+            prevVol = volSm;
+            prevPes = pesSm;
+
+            dataPoints.pressure.push(pressureSm);
+            dataPoints.flow.push(flowSm);
+            dataPoints.volume.push(volSm * 1000); // mL
+            dataPoints.pes.push(pesSm);
+
+            if (dataPoints.pressure.length > maxDataPoints) {
+                ['pressure', 'flow', 'volume', 'pes'].forEach(k => dataPoints[k].shift());
+                markers = markers.map(m => ({
+                    index: m.index - 1,
+                    type: m.type
+                })).filter(m => m.index >= 0);
+                inspWindows = inspWindows.map(w => ({
+                    start: w.start - 1,
+                    end: (w.end != null ? w.end - 1 : null)
+                })).filter(w => (w.end == null || w.end >= 0) && w.start >= 0);
+            }
+
+            sim.t += sim.dt;
+        }
+
+        function startInspiration(mark) {
+            if (sim.inInsp && !sim.isDoubleTriggering)
+                return;
+            sim.inInsp = true;
+            sim.tInsp = 0;
+            sim.WOB_current = 0;
+            sim.lastV = sim.V;
+            sim.pressureLimitBreached = false;
+            sim.breathTimestamps.push(performance.now());
+            inspWindows.push({
+                start: dataPoints.pressure.length
+            });
+
+            sim.currentP_insp = 0;
+
+            if (mark) {
+                markers.push({
+                    index: dataPoints.pressure.length,
+                    type: 'patient_trigger'
+                });
+            }
+
+            if (asynchronyMode === 'rt1')
+                sim.rtDelay = 0.2 + Math.random() * 0.2;
+            if (asynchronyMode === 'rt2')
+                sim.rtDelay = ($('ventTi').value || 1.0) * 0.8;
+
+            sim._rtMarked = false;
+        }
+
+        function endInspiration() {
+            if (!sim.inInsp)
+                return;
+            sim.inInsp = false;
+            sim.currentP_insp = 0;
+
+            // --- NEW: Advanced Metric Calculations ---
+            var n = dataPoints.volume.length;
+            if (n > 8 && inspWindows.length > 0) {
+                var W = inspWindows[inspWindows.length - 1];
+                if (W.end == null)
+                    W.end = n; // Mark end if not already
+                var s = Math.max(0, W.start),
+                    e = Math.min(n, W.end);
+                if (e > s + 5) {
+                    var V_seg = dataPoints.volume.slice(s, e).map(x => x / 1000); // Liters
+                    var P_seg = dataPoints.pressure.slice(s, e);
+
+                    // Energy per breath (∫ P·dV)
+                    let energy_cmH2OL = 0;
+                    for (let i = 1; i < V_seg.length; i++) {
+                        const dV = Math.max(0, V_seg[i] - V_seg[i - 1]);
+                        energy_cmH2OL += P_seg[i] * dV;
+                    }
+                    sim.energyJ_last = 0.098 * energy_cmH2OL;
+                    var now = performance.now();
+                    sim.breathTimestamps = sim.breathTimestamps.filter(t => (now - t) < 60000);
+                    var totalRR = sim.breathTimestamps.length;
+                    sim.mechPower = sim.energyJ_last * totalRR;
+
+                    // Driving ΔP (estimate plateau as tail avg)
+                    const tail = Math.max(3, Math.floor(P_seg.length * 0.10));
+                    const Pplat_est = P_seg.slice(-tail).reduce((a, b) => a + b, 0) / tail;
+                    sim.drivingPressure = Math.max(0, Pplat_est - sim.lastEndExpPalv);
+
+                    // Stress Index (log fit of P ≈ k·V^b + c)
+                    const c0 = Math.min(...P_seg) * 0.98;
+                    let sumXX = 0,
+                        sumXY = 0,
+                        sumX = 0,
+                        sumY = 0,
+                        m = 0;
+                    for (let i = 0; i < V_seg.length; i++) {
+                        const Pi = P_seg[i] - c0;
+                        if (Pi > 0 && V_seg[i] > 1e-5) {
+                            const x = Math.log(Math.max(1e-6, V_seg[i]));
+                            const y = Math.log(Pi);
+                            sumXX += x * x;
+                            sumXY += x * y;
+                            sumX += x;
+                            sumY += y;
+                            m++;
+                        }
+                    }
+                    sim.stressIndex = (m > 4) ? ((m * sumXY - sumX * sumY) / Math.max(1e-9, (m * sumXX - sumX * sumX))) : null;
+                }
+            }
+            // --- End of Advanced Metrics ---
+
+            var endIndex = dataPoints.pressure.length;
+            if (inspWindows.length > 0 && inspWindows[inspWindows.length - 1].end == null) {
+                inspWindows[inspWindows.length - 1].end = endIndex;
+            }
+        }
+
+        // ----- Metrics -----
+        function computeLastBreathMetrics() {
+            if (!inspWindows.length)
+                return null;
+            var W = inspWindows[inspWindows.length - 1];
+            if (W.end == null)
+                return null;
+            var s = Math.max(0, W.start),
+                e = Math.min(dataPoints.pressure.length - 1, W.end);
+            if (e <= s + 5)
+                return null;
+            var pSeg = dataPoints.pressure.slice(s, e + 1);
+            var vSeg = dataPoints.volume.slice(s, e + 1).map(x => x / 1000);
+            var Vt = (Math.max(...vSeg) - Math.min(...vSeg));
+            var PIP = Math.max(...pSeg);
+            var RR = +$('respiratoryRate').value || 16;
+            var VE = RR * Math.max(0, Vt);
+            var PEEPtot = sim.lastEndExpPalv; // Use the continuously calculated one
+            var WOB_J = Math.max(0, sim.WOB_current * 0.098);
+            var rc = model.R * model.C;
+            return {
+                Vt,
+                VE,
+                PIP,
+                PEEPtot,
+                WOB_J,
+                RC: rc
+            };
+        }
+
+        function updateMetricsPanel() {
+            var m = computeLastBreathMetrics();
+            var now = performance.now();
+            sim.breathTimestamps = sim.breathTimestamps.filter(t => (now - t) < 60000);
+            var totalRR = sim.breathTimestamps.length;
+
+            m_mode.textContent = ventMode + (ventMode === 'VC' ? (' / ' + $('vcFlowPattern').value) : (ventMode === 'PC' ? ' / ' + (+$('riseTime').value).toFixed(2) + 's' : ''));
+            m_rc.textContent = fmt(model.R * model.C, 2) + ' s';
+            m_total_rr.textContent = totalRR + ' /min';
+
+            if (m) {
+                m_vt.textContent = Math.round(Math.max(0, m.Vt) * 1000) + ' mL';
+                m_ve.textContent = m.VE.toFixed(1) + ' L/min';
+                m_peeptot.textContent = m.PEEPtot.toFixed(1) + ' cmH₂O';
+                m_pip.textContent = m.PIP.toFixed(1) + ' cmH₂O';
+                m_wob.textContent = Math.max(0, m.WOB_J).toFixed(2) + ' J';
+            } else {
+                m_vt.textContent = '— mL';
+                m_ve.textContent = '— L/min';
+                m_peeptot.textContent = '— cmH₂O';
+                m_pip.textContent = '— cmH₂O';
+                m_wob.textContent = '— J';
+            }
+
+            m_resistance.textContent = model.R.toFixed(1);
+            m_compliance.textContent = model.C.toFixed(3);
+
+            // NEW: Update advanced metrics
+            m_energy.textContent = fmt(sim.energyJ_last, 2) + ' J';
+            m_mp.textContent = fmt(sim.mechPower, 1) + ' J/min';
+            m_dp.textContent = fmt(sim.drivingPressure, 0) + ' cmH₂O';
+            m_si.textContent = fmt(sim.stressIndex, 2);
+        }
+
+        // ----- Drawing -----
+        function yToPix(val, yMin, yMax, H, padB, padT) {
+            var frac = (val - yMin) / Math.max(1e-6, (yMax - yMin));
+            return H - padB - frac * (H - padT - padB);
+        }
+
+        function drawGrid(c, width, height, yMin, yMax, label, zeroLine, extraLines) {
+            var padL = 56,
+                padR = 12,
+                padT = 10,
+                padB = 26;
+            c.fillStyle = '#f8fafc';
+            c.fillRect(0, 0, width, height);
+            c.save();
+            c.strokeStyle = '#e2e8f0';
+            c.fillStyle = '#64748b';
+            c.lineWidth = 1;
+            c.font = '12px Inter';
+            c.textAlign = 'right';
+            for (var i = 0; i <= 4; i++) {
+                var val = yMin + (yMax - yMin) * (i / 4);
+                var y = height - padB - (i / 4) * (height - padT - padB);
+                c.beginPath();
+                c.moveTo(padL, y);
+                c.lineTo(width - padR, y);
+                c.stroke();
+                c.fillText(val.toFixed(0), padL - 8, y + 4);
+            }
+            c.fillStyle = '#1e293b';
+            c.save();
+            c.translate(18, height / 2);
+            c.rotate(-Math.PI / 2);
+            c.textAlign = 'center';
+            c.fillText(label, 0, 0);
+            c.restore();
+            if (zeroLine != null) {
+                var y0 = yToPix(zeroLine, yMin, yMax, height, padB, padT);
+                c.strokeStyle = '#94a3b8';
+                c.setLineDash([2, 2]);
+                c.beginPath();
+                c.moveTo(padL, y0);
+                c.lineTo(width - padR, y0);
+                c.stroke();
+                c.setLineDash([]);
+            }
+            (extraLines || []).forEach(function(line) {
+                var yL = yToPix(line.value, yMin, yMax, height, padB, padT);
+                c.strokeStyle = line.color || '#0ea5e9';
+                c.setLineDash([4, 3]);
+                c.beginPath();
+                c.moveTo(padL, yL);
+                c.lineTo(width - padR, yL);
+                c.stroke();
+                c.setLineDash([]);
+                if (line.label) {
+                    c.fillStyle = line.color || '#0ea5e9';
+                    c.fillText(line.label, width - padR - 4, yL - 6);
+                }
+            });
+            c.restore();
+            return {
+                padL,
+                padR,
+                padT,
+                padB
+            };
+        }
+
+        function drawCurve(c, W, H, yMin, yMax, series, color) {
+            var padL = 56,
+                padR = 12,
+                padT = 10,
+                padB = 26;
+            var n = series.length;
+            if (!n)
+                return;
+            var xScale = (W - padL - padR) / Math.max(1, (maxDataPoints - 1));
+            c.save();
+            c.lineWidth = 2;
+            c.lineJoin = 'round';
+            c.strokeStyle = color;
+            c.beginPath();
+            for (var k = 0; k < n; k++) {
+                var x2 = padL + k * xScale;
+                var y2 = yToPix(series[k], yMin, yMax, H, padB, padT);
+                if (k === 0)
+                    c.moveTo(x2, y2);
+                else
+                    c.lineTo(x2, y2);
+            }
+            c.stroke();
+            c.restore();
+        }
+
+        function drawMarkers(c, W, H, yMin, yMax, series) {
+            var padL = 56,
+                padR = 12,
+                padT = 10,
+                padB = 26;
+            var n = series.length;
+            var xScale = (W - padL - padR) / Math.max(1, (maxDataPoints - 1));
+            c.save();
+            c.font = '18px Inter';
+            for (var i = 0; i < markers.length; i++) {
+                var m = markers[i];
+                if (m.index < n) {
+                    var x = padL + m.index * xScale;
+                    var y = yToPix(series[m.index], yMin, yMax, H, padB, padT);
+                    if (m.type === 'patient_trigger') {
+                        c.fillStyle = '#ef4444';
+                        c.fillText('★', x - 6, y - 6);
+                    }
+                }
+            }
+            c.restore();
+        }
+
+        // NEW: Loop Drawing Function (from advanced sim)
+        function drawLoops() {
+            if (!ctx.ptp || !ctx.fv)
+                return; // Don't draw if canvases aren't visible
+
+            const Wptp = canvases.ptp.clientWidth,
+                Hptp = canvases.ptp.clientHeight;
+            const Wfv = canvases.fv.clientWidth,
+                Hfv = canvases.fv.clientHeight;
+            const pad = 30; // Padding for loops
+            const pesOn = $('togglePes').checked;
+
+            // Ptp loop (Ptp vs Volume)
+            if (pesOn) {
+                const ptpArr = [];
+                for (let i = 0; i < dataPoints.pressure.length; i++) {
+                    ptpArr.push((dataPoints.pressure[i]) - (dataPoints.pes[i] || 0));
+                }
+                ctx.ptp.clearRect(0, 0, Wptp, Hptp);
+                ctx.ptp.fillStyle = '#f8fafc';
+                ctx.ptp.fillRect(0, 0, Wptp, Hptp);
+                ctx.ptp.strokeStyle = '#e2e8f0';
+                ctx.ptp.lineWidth = 1;
+                for (let i = 0; i < 6; i++) {
+                    const x = pad + i * (Wptp - 2 * pad) / 5;
+                    ctx.ptp.beginPath();
+                    ctx.ptp.moveTo(x, pad);
+                    ctx.ptp.lineTo(x, Hptp - pad);
+                    ctx.ptp.stroke();
+                }
+                for (let i = 0; i < 6; i++) {
+                    const y = pad + i * (Hptp - 2 * pad) / 5;
+                    ctx.ptp.beginPath();
+                    ctx.ptp.moveTo(pad, y);
+                    ctx.ptp.lineTo(Wptp - pad, y);
+                    ctx.ptp.stroke();
+                }
+                ctx.ptp.strokeStyle = '#334155';
+                ctx.ptp.beginPath();
+                ctx.ptp.moveTo(pad, Hptp / 2);
+                ctx.ptp.lineTo(Wptp - pad, Hptp / 2);
+                ctx.ptp.moveTo(pad, Hptp - pad);
+                ctx.ptp.lineTo(pad, pad);
+                ctx.ptp.stroke();
+                ctx.ptp.strokeStyle = '#1e40af';
+                ctx.ptp.lineWidth = 2;
+                ctx.ptp.beginPath();
+                for (let k = 0; k < dataPoints.volume.length; k++) {
+                    const x = pad + (dataPoints.volume[k] / 1000) * (Wptp - 2 * pad); // V on X-axis (0-1000ml)
+                    const y = Hptp / 2 - (ptpArr[k] / 30) * (Hptp - 2 * pad); // Ptp on Y-axis (-30 to 30)
+                    if (k === 0)
+                        ctx.ptp.moveTo(x, y);
+                    else
+                        ctx.ptp.lineTo(x, y);
+                }
+                ctx.ptp.stroke();
+                ctx.ptp.fillStyle = '#1e40af';
+                ctx.ptp.font = '12px Inter';
+                ctx.ptp.textAlign = 'center';
+                ctx.ptp.fillText('Vol (L)', Wptp / 2, Hptp - 8);
+                ctx.ptp.save();
+                ctx.ptp.translate(12, Hptp / 2);
+                ctx.ptp.rotate(-Math.PI / 2);
+                ctx.ptp.fillText('Ptp (cmH₂O)', 0, 0);
+                ctx.ptp.restore();
+            } else {
+                ctx.ptp.clearRect(0, 0, Wptp, Hptp);
+                ctx.ptp.fillStyle = '#f8fafc';
+                ctx.ptp.fillRect(0, 0, Wptp, Hptp);
+                ctx.ptp.fillStyle = '#64748b';
+                ctx.ptp.font = '14px Inter';
+                ctx.ptp.textAlign = 'center';
+                ctx.ptp.fillText('Enable Pes to view Ptp Loop', Wptp / 2, Hptp / 2);
+            }
+
+            // Flow-Volume loop
+            ctx.fv.clearRect(0, 0, Wfv, Hfv);
+            ctx.fv.fillStyle = '#f8fafc';
+            ctx.fv.fillRect(0, 0, Wfv, Hfv);
+            ctx.fv.strokeStyle = '#e2e8f0';
+            ctx.fv.lineWidth = 1;
+            for (let i = 0; i < 6; i++) {
+                const x = pad + i * (Wfv - 2 * pad) / 5;
+                ctx.fv.beginPath();
+                ctx.fv.moveTo(x, pad);
+                ctx.fv.lineTo(x, Hfv - pad);
+                ctx.fv.stroke();
+            }
+            for (let i = 0; i < 6; i++) {
+                const y = pad + i * (Hfv - 2 * pad) / 5;
+                ctx.fv.beginPath();
+                ctx.fv.moveTo(pad, y);
+                ctx.fv.lineTo(Wfv - pad, y);
+                ctx.fv.stroke();
+            }
+            ctx.fv.strokeStyle = '#334155';
+            ctx.fv.beginPath();
+            ctx.fv.moveTo(pad, Hfv / 2);
+            ctx.fv.lineTo(Wfv - pad, Hfv / 2);
+            ctx.fv.moveTo(pad, Hfv - pad);
+            ctx.fv.lineTo(pad, pad);
+            ctx.fv.stroke();
+            const sX = (Wfv - 2 * pad) / 1000;
+            const sY = (Hfv - 2 * pad) / 5; // X-axis 0-1000ml, Y-axis -2.5 to 2.5 L/s
+            ctx.fv.strokeStyle = '#0f766e';
+            ctx.fv.lineWidth = 2;
+            ctx.fv.beginPath();
+            for (let i = 0; i < dataPoints.volume.length; i++) {
+                const x = pad + dataPoints.volume[i] * sX;
+                const y = (Hfv / 2) - dataPoints.flow[i] * sY;
+                if (i === 0)
+                    ctx.fv.moveTo(x, y);
+                else
+                    ctx.fv.lineTo(x, y);
+            }
+            ctx.fv.stroke();
+            ctx.fv.fillStyle = '#0f766e';
+            ctx.fv.font = '12px Inter';
+            ctx.fv.textAlign = 'center';
+            ctx.fv.fillText('Vol (mL)', Wfv / 2, Hfv - 8);
+            ctx.fv.save();
+            ctx.fv.translate(12, Hfv / 2);
+            ctx.fv.rotate(-Math.PI / 2);
+            ctx.fv.fillText('Flow (L/s)', 0, 0);
+            ctx.fv.restore();
+        }
+
+
+        function render() {
+            var Wp = canvases.pressure.clientWidth,
+                Hp = canvases.pressure.clientHeight;
+            var Wv = canvases.volume.clientWidth,
+                Hv = canvases.volume.clientHeight;
+            var Wf = canvases.flow.clientWidth,
+                Hf = canvases.flow.clientHeight;
+
+            var pMin = 0,
+                pMax = 60;
+            var vMin = 0,
+                vMax = 1000;
+            var fMax = 3.0,
+                fMin = -3.0; // NEW: Increased flow range
+
+            var pinspLine = {
+                value: model.PEEP + model.Pinsp,
+                label: 'Pinsp',
+                color: '#f59e0b'
+            };
+            // NEW: Add dynamic PEEPtot line
+            var peeptotLine = {
+                value: sim.lastEndExpPalv,
+                label: 'PEEPtot',
+                color: '#d946ef'
+            };
+            drawGrid(ctx.pressure, Wp, Hp, pMin, pMax, 'Pressure (cmH₂O)', null, [
+            {
+                value: model.PEEP,
+                label: 'PEEP',
+                color: '#0ea5e9'
+            },
+            pinspLine,
+            peeptotLine // Add new line
+            ]);
+            drawCurve(ctx.pressure, Wp, Hp, pMin, pMax, dataPoints.pressure, '#ef4444');
+            drawMarkers(ctx.pressure, Wp, Hp, pMin, pMax, dataPoints.pressure);
+
+            drawGrid(ctx.volume, Wv, Hv, vMin, vMax, 'Volume (mL)');
+            drawCurve(ctx.volume, Wv, Hv, vMin, vMax, dataPoints.volume, '#3b82f6'); // FIX: Was vVax
+
+            drawGrid(ctx.flow, Wf, Hf, fMin, fMax, 'Flow (L/s)', 0);
+            drawCurve(ctx.flow, Wf, Hf, fMin, fMax, dataPoints.flow, '#22c55e');
+
+            if (!pesRow.classList.contains('hidden')) {
+                var Wpes = canvases.pes.clientWidth,
+                    Hpes = canvases.pes.clientHeight;
+                var pesMin = -15,
+                    pesMax = 15;
+                drawGrid(ctx.pes, Wpes, Hpes, pesMin, pesMax, 'Pes / Ptp (cmH₂O)', 0);
+                ctx.pes.setLineDash([6, 4]);
+                drawCurve(ctx.pes, Wpes, Hpes, pesMin, pesMax, dataPoints.pes, '#8b5cf6');
+                ctx.pes.setLineDash([]);
+                var ptp = [];
+                for (var i = 0; i < dataPoints.pressure.length; i++) {
+                    var paw = dataPoints.pressure[i];
+                    var pesVal = dataPoints.pes[i] || 0;
+                    ptp.push(paw - pesVal);
+                }
+                drawCurve(ctx.pes, Wpes, Hpes, pesMin, pesMax, ptp, '#0ea5e9');
+            }
+
+            // NEW: Render loops
+            drawLoops();
+        }
+
+        // ----- Main loop -----
+        var lastTs = 0,
+            acc = 0,
+            rafId = 0;
+        function animate(ts) {
+            rafId = raf(animate);
+            if (!lastTs)
+                lastTs = ts;
+            var elapsed = (ts - lastTs) / 1000;
+            lastTs = ts;
+            elapsed = Math.min(elapsed, 0.05);
+            acc += elapsed;
+            while (acc >= sim.dt) {
+                step();
+                acc -= sim.dt;
+            }
+            render();
+            updateMetricsPanel();
+        }
+
+        // ----- Debriefing Logic -----
+        const debriefData = {
+            iee1: {
+                cause: "Low central respiratory drive, common in over-sedation or neurological injury. The patient's inspiratory muscles do not generate enough negative pressure to overcome the ventilator's trigger sensitivity.",
+                waveforms: "Look for small, periodic dips in the pressure and esophageal pressure (Pes) waveforms, and small positive blips in the expiratory flow waveform, that are not followed by a mechanical breath.",
+                solutions: ["Reduce sedation (to increase drive).", "Make the ventilator trigger more sensitive (less negative)."],
+                bestIntervention: {
+                    type: 'action',
+                    value: 'decrease_sedation',
+                    description: "Decrease sedation to increase patient's respiratory drive."
+                },
+                evaluate: (initial, current, log) => {
+                    let feedback = '';
+                    if (log.includes('decrease_sedation'))
+                        feedback += `<p class="debrief-correct">✔ Correct: You attempted to decrease sedation.</p>`;
+                    else
+                        feedback += `<p class="debrief-incorrect">✖ Missed: The primary intervention is to decrease sedation to increase the patient's low respiratory drive.</p>`;
+                    if (current.triggerSensitivity < initial.triggerSensitivity)
+                        feedback += `<p class="debrief-correct">✔ Correct: You also correctly made the trigger more sensitive.</p>`;
+                    if (log.includes('paralysis'))
+                        feedback += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return feedback;
+                }
+            },
+            // START OF FIX: Re-adding missing debrief data
+            iee2: {
+                cause: "High intrinsic PEEP, often from inadequate expiratory time in obstructive lung disease. The patient must overcome both the set trigger sensitivity AND the intrinsic PEEP, increasing the work of breathing.",
+                waveforms: "Similar to IEE1, but the patient's efforts (dips in Pes) may appear stronger. The key is to identify evidence of air trapping (expiratory flow not returning to zero before the next breath).",
+                solutions: ["Increase expiratory time (reduce RR or Ti).", "Treat bronchospasm (nebulizers).", "Reduce tidal volume or minute ventilation."],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'ieePEEP',
+                    direction: 'decrease',
+                    description: 'Reduce intrinsic PEEP.'
+                },
+                evaluate: (initial, current, log) => {
+                    let feedback = '';
+                    if (current.ieePEEP < initial.ieePEEP)
+                        feedback += `<p class="debrief-correct">✔ Correct: You correctly reduced the intrinsic PEEP.</p>`;
+                    else
+                        feedback += `<p class="debrief-incorrect">✖ Missed: The primary cause, high intrinsic PEEP, was not reduced.</p>`;
+                    if (log.includes('add_nebulizer'))
+                        feedback += `<p class="debrief-correct">✔ Correct: You administered a nebulizer, which is appropriate for treating bronchospasm causing high PEEP.</p>`;
+                    if (current.respiratoryRate < initial.respiratoryRate)
+                        feedback += `<p class="debrief-correct">✔ Correct: You reduced the respiratory rate, which increases expiratory time and can reduce intrinsic PEEP.</p>`;
+                    if (current.ieePEEP < initial.ieePEEP && !log.includes('add_nebulizer') && !(current.respiratoryRate < initial.respiratoryRate))
+                        feedback += `<p class="debrief-correct">✔ Correct: You correctly reduced the intrinsic PEEP via the slider.</p>`;
+                    if (log.includes('paralysis'))
+                        feedback += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return feedback;
+                }
+            },
+            dt1: {
+                cause: "Patient's neural inspiratory time (Ti) is significantly longer than the ventilator's set Ti. The patient's high drive continues after the machine breath has cycled off, immediately triggering a second breath.",
+                waveforms: "Two consecutive breaths without a full exhalation between them ('breath stacking'). This leads to a much larger than intended tidal volume and a spike in airway pressure.",
+                solutions: ["Increase machine Ti to better match neural Ti.", "Increase sedation to reduce drive.", "Consider paralysis in severe cases."],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'ventTi',
+                    direction: 'increase',
+                    description: 'Increase machine Ti to match patient effort.'
+                },
+                evaluate: (initial, current, log) => {
+                    let feedback = '';
+                    if (current.ventTi > initial.ventTi)
+                        feedback += `<p class="debrief-correct">✔ Correct: You increased the machine Ti to better match the patient's neural Ti.</p>`;
+                    else
+                        feedback += `<p class="debrief-incorrect">✖ Missed: Increasing machine Ti is the primary solution and was not attempted.</p>`;
+                    if (log.includes('increase_sedation'))
+                        feedback += `<p class="debrief-correct">✔ Correct: You increased sedation to lower the patient's drive.</p>`;
+                    if (log.includes('paralysis'))
+                        feedback += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return feedback;
+                }
+            },
+            dt2: {
+                cause: "Very high patient drive in Volume Control mode can exceed the programmed inspiratory flow, causing inadequate flow delivery. The patient continues to inhale after the ventilator cycles off, triggering a second breath.",
+                waveforms: "A scooped inspiratory flow waveform with early sag, followed by a second stacked breath. Airway pressure may dip during inspiration and then spike with the stacked breath.",
+                solutions: [
+                "Increase the inspiratory flow (switch to decelerating flow pattern or increase peak flow).",
+                "Increase sedation or decrease patient drive.",
+                "Consider switching to Pressure Control mode to match inspiratory demand."
+                ],
+                bestIntervention: {
+                    type: 'setting',
+                    parameter: 'vcFlowPattern',
+                    direction: 'change',
+                    description: 'Change flow pattern or increase flow to meet patient demand.'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (initial.vcFlowPattern && current.vcFlowPattern && current.vcFlowPattern !== initial.vcFlowPattern) {
+                        fb += `<p class="debrief-correct">✔ Correct: You adjusted the VC flow pattern to improve flow delivery.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: Increasing inspiratory flow (e.g., changing flow pattern or switching modes) would reduce flow starvation.</p>`;
+                    }
+                    if (log.includes('increase_sedation')) {
+                        fb += `<p class="debrief-correct">✔ Correct: You increased sedation to lower the patient's drive.</p>`;
+                    }
+                    if (initial.dtDrive != null && current.dtDrive != null && current.dtDrive < initial.dtDrive) {
+                        fb += `<p class="debrief-correct">✔ Correct: You reduced patient drive via the drive slider.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            auto1: {
+                cause: "A significant circuit leak or external artifact can cause baseline flow fluctuations that cross the trigger threshold, causing inadvertent ventilator breaths.",
+                waveforms: "Small oscillations in the flow and pressure tracings during expiration that intermittently cross the trigger threshold, leading to extra breaths without patient effort.",
+                solutions: [
+                "Identify and correct circuit leaks (check tubing, cuff pressures).",
+                "Reduce trigger sensitivity (require a larger negative pressure to trigger)."
+                ],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'autoArtifact',
+                    direction: 'decrease',
+                    description: 'Reduce circuit leak/artifact severity.'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (initial.autoArtifact != null && current.autoArtifact != null && current.autoArtifact < initial.autoArtifact) {
+                        fb += `<p class="debrief-correct">✔ Correct: You reduced the leak/artifact severity.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: Reducing the leak or artifact severity is key to stopping auto‑triggering.</p>`;
+                    }
+                    if (current.triggerSensitivity > initial.triggerSensitivity) {
+                        fb += `<p class="debrief-correct">✔ Correct: You increased the trigger threshold (less sensitive) to prevent false triggers.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            auto2: {
+                cause: "Rhythmic oscillations from the heart or circulation transmit through the airway and mimic small inspiratory efforts, crossing the trigger threshold.",
+                waveforms: "Sinusoidal oscillations in the pressure and flow tracings at the heart rate that intermittently cross the trigger threshold, causing auto‑triggered breaths without patient effort.",
+                solutions: [
+                "Reduce trigger sensitivity (require a larger negative pressure or flow to trigger).",
+                "Optimise circuit damping and consider filtering cardiogenic oscillations."
+                ],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'triggerSensitivity',
+                    direction: 'increase',
+                    description: 'Make the trigger less sensitive.'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (current.triggerSensitivity > initial.triggerSensitivity) {
+                        fb += `<p class="debrief-correct">✔ Correct: You increased the trigger threshold to reduce sensitivity to cardiogenic oscillations.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: Increasing the trigger threshold would prevent cardiogenic auto‑triggering.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            rt1: {
+                cause: "A ventilator breath triggers a reflex diaphragmatic contraction early in the inspiratory phase (patient entrainment).",
+                waveforms: "A neural effort notch appears shortly after inspiratory flow starts. This second effort may be seen on the Pes tracing and can cause a slightly higher airway pressure.",
+                solutions: [
+                "Reduce neuro‑coupling strength (less synchrony).",
+                "Lighten sedation or decrease drive to reduce reflex entrainment.",
+                "Reduce ventilator rate or change to a mode with patient triggered breaths."
+                ],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'rtCoupling',
+                    direction: 'decrease',
+                    description: 'Reduce neuro‑coupling strength.'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (initial.rtCoupling != null && current.rtCoupling != null && current.rtCoupling < initial.rtCoupling) {
+                        fb += `<p class="debrief-correct">✔ Correct: You reduced the neuro‑coupling strength.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: Reducing neuro‑coupling strength is key to managing early reverse triggering.</p>`;
+                    }
+                    if (log.includes('decrease_sedation')) {
+                        fb += `<p class="debrief-correct">✔ Correct: You decreased sedation to allow patient to initiate breaths and reduce entrainment.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            rt2: {
+                cause: "A ventilator breath induces a patient effort late in inspiration. The reflex contraction occurs just before cycling, potentially prolonging inspiration.",
+                waveforms: "A reflex patient effort (notch) appears near the end of the inspiratory phase on the Pes and pressure traces. This may delay cycling and increase inspiratory time.",
+                solutions: [
+                "Reduce neuro‑coupling strength.",
+                "Lighten sedation to allow spontaneous triggering and reduce entrainment.",
+                "Adjust inspiratory time or ventilator rate to avoid entrainment."
+                ],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'rtCoupling',
+                    direction: 'decrease',
+                    description: 'Reduce neuro‑coupling strength.'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (initial.rtCoupling != null && current.rtCoupling != null && current.rtCoupling < initial.rtCoupling) {
+                        fb += `<p class="debrief-correct">✔ Correct: You reduced the neuro‑coupling strength.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: Reducing neuro‑coupling strength helps prevent late reverse triggering.</p>`;
+                    }
+                    if (log.includes('decrease_sedation')) {
+                        fb += `<p class="debrief-correct">✔ Correct: You decreased sedation to reduce entrainment and allow patient control.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            rt3: {
+                cause: "After a machine breath cycles to expiration, the patient experiences a reflex diaphragmatic contraction during early expiration, triggering an immediate new breath.",
+                waveforms: "Shortly after the breath cycles off, a negative deflection appears in the Pes trace with concomitant flow reversal, leading to premature cycling and stacked breaths.",
+                solutions: [
+                "Reduce neuro‑coupling strength (adjust sedation).",
+                "Lighten sedation or allow patient control.",
+                "Reduce ventilator rate to avoid entrainment."
+                ],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'rtCoupling',
+                    direction: 'decrease',
+                    description: 'Reduce neuro‑coupling strength.'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (initial.rtCoupling != null && current.rtCoupling != null && current.rtCoupling < initial.rtCoupling) {
+                        fb += `<p class="debrief-correct">✔ Correct: You reduced neuro‑coupling strength, decreasing expiratory reverse triggering.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: Reducing neuro‑coupling strength would help avoid expiratory reverse triggering.</p>`;
+                    }
+                    if (log.includes('decrease_sedation')) {
+                        fb += `<p class="debrief-correct">✔ Correct: You decreased sedation to reduce entrainment.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            delayed1: {
+                cause: "High intrinsic PEEP from air trapping or inadequate expiratory time increases the load the patient must overcome to trigger a breath, delaying or preventing triggering.",
+                waveforms: "Inspiratory efforts appear as dips in Pes and pressure signals that do not immediately trigger a breath. Expiratory flow does not return to zero before the next inspiration, indicating air trapping.",
+                solutions: [
+                "Reduce intrinsic PEEP (increase expiratory time, treat obstruction).",
+                "Reduce respiratory rate or extend Ti to allow more complete exhalation.",
+                "Use bronchodilators or reduce tidal volume.",
+                ],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'delayedPEEP',
+                    direction: 'decrease',
+                    description: 'Reduce intrinsic PEEP.'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (initial.delayedPEEP != null && current.delayedPEEP != null && current.delayedPEEP < initial.delayedPEEP) {
+                        fb += `<p class="debrief-correct">✔ Correct: You reduced the intrinsic PEEP.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: Lowering intrinsic PEEP helps the patient trigger breaths.</p>`;
+                    }
+                    if (current.respiratoryRate < initial.respiratoryRate) {
+                        fb += `<p class="debrief-correct">✔ Correct: You reduced the respiratory rate, increasing expiratory time.</p>`;
+                    }
+                    if (log.includes('add_nebulizer')) {
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a nebulizer to treat airway obstruction.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            delayedRise1: {
+                cause: "The ventilator's 'Rise Time' setting in PC mode is too slow for the patient's respiratory drive. The patient demands flow faster than the ventilator provides it, causing flow starvation.",
+                waveforms: "A 'scooped' or concave appearance in the pressure waveform during inspiration, as the strong patient effort pulls the pressure down below the ramping target. High WOB.",
+                solutions: ["Decrease the 'Rise Time' (make it faster) to match patient demand.", "Increase sedation to reduce patient drive."],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'riseTime',
+                    direction: 'decrease',
+                    description: 'Decrease the rise time (make it faster).'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (current.riseTime < initial.riseTime) {
+                        fb += `<p class="debrief-correct">✔ Correct: You decreased the rise time, allowing pressure to ramp up faster to meet patient demand.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: The primary solution is to decrease the rise time (make it faster).</p>`;
+                    }
+                    if (log.includes('increase_sedation') || (initial.rtDrive != null && current.rtDrive != null && current.rtDrive < initial.rtDrive)) {
+                        fb += `<p class="debrief-correct">✔ Correct: You also reduced the patient's high respiratory drive (either via sedation or the slider), which is another valid strategy.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            fastRise1: {
+                cause: "The ventilator's 'Rise Time' setting in PC mode is too fast. This causes an initial spike in pressure and flow that 'overshoots' the target inspiratory pressure.",
+                waveforms: "A sharp 'spike' or 'overshoot' in the pressure waveform at the very beginning of inspiration, followed by a quick drop to the set target pressure (Pinsp).",
+                solutions: ["Increase the 'Rise Time' (make it slower) to create a smoother pressure ramp.", "Ensure patient is not 'double triggering' or has excessive drive."],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'riseTime',
+                    direction: 'increase',
+                    description: 'Increase the rise time (make it slower).'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (current.riseTime > initial.riseTime) {
+                        fb += `<p class="debrief-correct">✔ Correct: You increased the rise time, (made it slower) to prevent the pressure overshoot.</p>`;
+                    } else {
+                        fb += `<p class="debrief-incorrect">✖ Missed: The solution is to increase the rise time (make it slower) for a smoother pressure delivery.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            activeexp: {
+                cause: "The patient is actively using their expiratory muscles (e.g., abdominal muscles) to force air out during the expiratory phase. This is common in high respiratory drive or obstructive disease.",
+                waveforms: "A sharp, sudden spike in the expiratory flow waveform (flow becomes more negative). This can also cause a corresponding 'bump' or rise in the airway pressure waveform during expiration.",
+                solutions: ["Treat the underlying cause (e.g., reduce drive, treat obstruction with nebulizers).", "Increase sedation.", "Ensure adequate expiratory time."],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'expDrive',
+                    direction: 'decrease',
+                    description: 'Reduce expiratory muscle drive.'
+                },
+                evaluate: (initial, current, log) => {
+                    let fb = '';
+                    if (initial.expDrive != null && current.expDrive != null && current.expDrive < initial.expDrive) {
+                        fb += `<p class="debrief-correct">✔ Correct: You reduced the expiratory muscle drive via the slider.</p>`;
+                    }
+                    if (log.includes('increase_sedation')) {
+                        fb += `<p class="debrief-correct">✔ Correct: You increased sedation, which is a valid strategy to reduce active expiration.</p>`;
+                    }
+                    if (log.includes('add_nebulizer')) {
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a nebulizer, which can help if the active expiration is due to obstruction.</p>`;
+                    }
+                    if (fb === '') {
+                        fb += `<p class="debrief-incorrect">✖ Missed: The primary solutions involve reducing patient drive (sedation) or treating underlying obstruction (nebulizer).</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        fb += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return fb;
+                }
+            },
+            // END OF FIX
+            // NEW:
+            delayedcycle1: {
+                cause: "The ventilator's inspiratory time (Ti) is set significantly longer than the patient's neural Ti. The patient finishes inspiring and attempts to exhale, but the ventilator is still delivering the breath, forcing the patient to actively exhale against it.",
+                waveforms: "During the latter half of the *inspiratory* phase (on the scalar), look for a sharp rise in the pressure waveform and a sudden drop in the flow waveform (or even flow becoming negative) as the patient's expiratory muscles overcome the ventilator's inspiratory pressure.",
+                solutions: ["Decrease the machine Ti to match the patient's neural Ti.", "Increase sedation to reduce patient's drive and expiratory effort.", "Switch to a mode that allows patient to cycle the breath (e.g., PSV)."],
+                bestIntervention: {
+                    type: 'slider',
+                    parameter: 'ventTi',
+                    direction: 'decrease',
+                    description: 'Decrease machine Ti to match patient effort.'
+                },
+                evaluate: (initial, current, log) => {
+                    let feedback = '';
+                    if (current.ventTi < initial.ventTi)
+                        feedback += `<p class="debrief-correct">✔ Correct: You decreased the machine Ti to better match the patient's shorter neural Ti.</p>`;
+                    else
+                        feedback += `<p class="debrief-incorrect">✖ Missed: Decreasing machine Ti is the primary solution and was not attempted.</p>`;
+                    if (log.includes('increase_sedation'))
+                        feedback += `<p class="debrief-correct">✔ Correct: You increased sedation to lower the patient's drive, which can also resolve this asynchrony.</p>`;
+                    if (initial.dcExpDrive != null && current.dcExpDrive != null && current.dcExpDrive < initial.dcExpDrive) {
+                        feedback += `<p class="debrief-correct">✔ Correct: You reduced the patient's expiratory drive via the slider.</p>`;
+                    }
+                    if (log.includes('paralysis'))
+                        feedback += `<p class="debrief-correct">✔ Correct: You administered a paralytic, which fully resolved the asynchrony.</p>`;
+                    return feedback;
+                }
+            },
+        };
+
+        function generateDetailedDebrief() {
+            const currentSettings = {
+                mode: ventMode,
+                asynchrony: asynchronyMode,
+                triggerSensitivity: +$('triggerSensitivity').value,
+                ventTi: +$('ventTi').value,
+                riseTime: +$('riseTime').value,
+                respiratoryRate: +$('respiratoryRate').value,
+                ieeDrive: $('ieeDrive') ? +$('ieeDrive').value : null,
+                ieePEEP: $('ieePEEP') ? +$('ieePEEP').value : null,
+                dtNeuralTi: $('dtNeuralTi') ? +$('dtNeuralTi').value : null,
+                dtDrive: $('dtDrive') ? +$('dtDrive').value : null,
+                rtDrive: $('rtDrive') ? +$('rtDrive').value : null,
+                expDrive: $('expDrive') ? +$('expDrive').value : null,
+                // NEW
+                // NEW:
+                dcNeuralTi: $('dcNeuralTi') ? +$('dcNeuralTi').value : null,
+                dcExpDrive: $('dcExpDrive') ? +$('dcExpDrive').value : null,
+
+                rtCoupling: $('rtCoupling') ? +$('rtCoupling').value : null,
+                autoArtifact: $('autoArtifact') ? +$('autoArtifact').value : null,
+                delayedPEEP: $('delayedPEEP') ? +$('delayedPEEP').value : null,
+                vcFlowPattern: $('vcFlowPattern') ? $('vcFlowPattern').value : null,
+                paralysis: interventionLog.includes('paralysis')
+            };
+
+            // FIX: Use initialSettings.asynchrony, not currentSettings.asynchrony (which might be 'paralyzed')
+            const data = debriefData[initialSettings.asynchrony];
+            if (!data) {
+                debriefContent.innerHTML = "<h3 class='font-bold text-lg text-slate-800'>Debriefing is not available for this scenario.</h3>";
+                debriefModal.classList.remove('hidden');
+                debriefModal.classList.add('flex');
+                return;
+            }
+
+            const feedbackHtml = data.evaluate(initialSettings, currentSettings, interventionLog);
+
+            const scenarioParamsHtml = Object.keys(initialSettings)
+            .filter(key => initialSettings[key] !== null && key !== 'mode' && key !== 'asynchrony' && key !== 'patientCondition' && key !== 'paralysis')
+            .map(key => `<li><strong>${key}:</strong> ${initialSettings[key]}</li>`).join('');
+
+            const summary = `
+        <div class="space-y-4">
+            <h3 class="font-bold text-xl text-slate-800 border-b pb-2">Debrief for: ${
+            descriptions[initialSettings.asynchrony]}</h3>
+            <div><strong class="font-semibold text-slate-700 text-lg">1. Scenario Parameters:</strong><ul class="list-disc list-inside ml-4 mt-1">${scenarioParamsHtml}</ul></div>
+            <div><strong class="font-semibold text-slate-700 text-lg">2. Pathophysiology:</strong><p class="mt-1">${data.cause}</p></div>
+            <div><strong class="font-semibold text-slate-700 text-lg">3. Waveform Analysis:</strong><p class="mt-1">${data.waveforms}</p></div>
+            <div><strong class="font-semibold text-slate-700 text-lg">4. Potential Solutions:</strong>
+                <ul class="list-disc list-inside ml-4 mt-1">${
+            data.solutions.map(s => `<li>${s}</li>`).join('')}</ul>
+            </div>
+            <div><strong class="font-semibold text-slate-700 text-lg">5. Your Interventions & Feedback:</strong>
+                <div class="pl-4 mt-2 space-y-1">${
+
+            feedbackHtml || '<p>No interventions were logged.</p>'}</div>
+            </div>
+        </div>
+      `
+
+
+            ;
+            debriefContent.innerHTML = summary;
+            debriefModal.classList.remove('hidden');
+            debriefModal.classList.add('flex');
+        }
+
+        // ----- Init / events -----
+        function init() {
+            // Assign DOM refs
+            buttons = {
+                none: $('btnNone'),
+                iee1: $('btnIEE1'),
+                iee2: $('btnIEE2'),
+                auto1: $('btnAuto1'),
+                auto2: $('btnAuto2'),
+                delayed1: $('btnDelayed1'),
+                dt1: $('btnDT1'),
+                dt2: $('btnDT2'),
+                rt1: $('btnRT1'),
+                rt2: $('btnRT2'),
+                rt3: $('btnRT3'),
+                delayedRise1: $('btnDelayedRise1'),
+                fastRise1: $('btnFastRise1'),
+                activeexp: $('btnActiveExp'),
+                // NEW
+                delayedcycle1: $('btnDelayedCycle1') // NEW
+            };
+            settingsContainer = $('settingsContainer');
+            descriptionBox = $('descriptionBox');
+            logBox = $('logBox');
+            canvases = {
+                pressure: $('pressureChart'),
+                volume: $('volumeChart'),
+                flow: $('flowChart'),
+                pes: $('pesChart'),
+                ptp: $('ptpChart'),
+                fv: $('fvChart') // NEW
+            };
+            ctx = {
+                pressure: canvases.pressure.getContext('2d'),
+                volume: canvases.volume.getContext('2d'),
+                flow: canvases.flow.getContext('2d'),
+                pes: canvases.pes.getContext('2d'),
+                ptp: canvases.ptp.getContext('2d'),
+                // NEW
+                fv: canvases.fv.getContext('2d') // NEW
+            };
+            modeSelect = $('modeSelect');
+            vcOnly = $('vcOnly');
+            vcTargetVt = $('vcTargetVt');
+            vcTargetVtValue = $('vcTargetVtValue');
+            vcFlowPattern = $('vcFlowPattern');
+            pesRow = $('pesRow');
+            controlsPanel = $('controlsPanel');
+            debriefModal = $('debriefModal');
+            debriefContent = $('debriefContent');
+            closeDebrief = $('closeDebrief');
+            metricsToggle = $('metricsToggle');
+            metricsPanel = $('metricsPanel');
+            metricsClose = $('metricsClose');
+            toggleAnnotations = $('toggleAnnotations');
+            togglePesFromPanel = $('togglePesFromPanel');
+            patientCondition = $('patientCondition');
+
+            // Metric DOM Refs
+            m_mode = $('m_mode');
+            m_total_rr = $('m_total_rr');
+            m_rc = $('m_rc');
+            m_vt = $('m_vt');
+            m_ve = $('m_ve');
+            m_peeptot = $('m_peeptot');
+            m_pip = $('m_pip');
+            m_wob = $('m_wob');
+            m_resistance = $('m_resistance');
+            m_compliance = $('m_compliance');
+            // NEW Metric DOM Refs
+            m_energy = $('m_energy');
+            m_mp = $('m_mp');
+            m_dp = $('m_dp');
+            m_si = $('m_si');
+
+
+            setupCanvases();
+
+            Object.keys(buttons).forEach(k => {
+                if (buttons[k])
+                    buttons[k].addEventListener('click', function() {
+                        setAsynchrony(k.replace('btn', ''));
+                    });
+            });
+
+            modeSelect.addEventListener('change', function() {
+                ventMode = this.value;
+                vcOnly.style.display = (ventMode === 'VC') ? 'block' : 'none';
+                document.querySelectorAll('.pc-only-setting').forEach(el => el.style.display = (ventMode === 'PC') ? 'block' : 'none');
+                addToLog('Ventilation mode set to ' + (ventMode === 'PC' ? 'Pressure Control.' : 'Volume Control.'));
+                resetSimulation();
+            });
+
+            if (patientCondition) {
+                patientCondition.addEventListener('change', function() {
+                    var cond = this.value;
+                    var label = cond === 'obstructive' ? 'Obstructive (COPD)' : (cond === 'restrictive' ? 'Restrictive (ARDS)' : 'Normal');
+                    addToLog('Patient condition set to ' + label + '.');
+                    resetSimulation();
+                });
+            }
+
+            bindSliders();
+
+            const togglePes = $('togglePes');
+            function syncPes(source) {
+                var on = source.checked;
+                if (togglePes)
+                    togglePes.checked = on;
+                if (togglePesFromPanel)
+                    togglePesFromPanel.checked = on;
+                pesRow.classList.toggle('hidden', !on);
+                setupCanvases(); // Redraw all canvases on toggle
+            }
+            if (togglePes) {
+                togglePes.addEventListener('change', function() {
+                    syncPes(this);
+                });
+            }
+            if (togglePesFromPanel) {
+                togglePesFromPanel.addEventListener('change', function() {
+                    syncPes(this);
+                });
+            }
+
+
+            metricsToggle.addEventListener('click', () => metricsPanel.classList.remove('translate-x-full'));
+            metricsClose.addEventListener('click', () => metricsPanel.classList.add('translate-x-full'));
+            toggleAnnotations.addEventListener('change', function() {
+                annotationsOn = this.checked;
+            });
+
+            // Intervention Buttons
+            $('btnIncreaseSedation').addEventListener('click', () => {
+                interventionLog.push('increase_sedation');
+                addToLog("Intervention: Increased sedation.");
+                if (asynchronyMode.startsWith('dt')) {
+                    const slider = $('dtDrive');
+                    if (slider) {
+                        slider.value = Math.max(1, +slider.value - 2);
+                        slider.dispatchEvent(new Event('input'));
+                    }
+                    sim.asynchronySeverity = Math.max(0, sim.asynchronySeverity - 0.4);
+                }
+                if (asynchronyMode === 'delayedRise1') {
+                    const slider = $('rtDrive');
+                    if (slider) {
+                        slider.value = Math.max(1, +slider.value - 2);
+                        slider.dispatchEvent(new Event('input'));
+                    }
+                    sim.asynchronySeverity = Math.max(0, sim.asynchronySeverity - 0.4);
+                }
+                // NEW:
+                if (asynchronyMode === 'activeexp') {
+                    const slider = $('expDrive');
+                    if (slider) {
+                        slider.value = Math.max(1, +slider.value - 2);
+                        slider.dispatchEvent(new Event('input'));
+                    }
+                    sim.asynchronySeverity = Math.max(0, sim.asynchronySeverity - 0.4);
+                }
+                // NEW:
+                if (asynchronyMode === 'delayedcycle1') {
+                    const slider = $('dcExpDrive');
+                    if (slider) {
+                        slider.value = Math.max(1, +slider.value - 2);
+                        slider.dispatchEvent(new Event('input'));
+                    }
+                    sim.asynchronySeverity = Math.max(0, sim.asynchronySeverity - 0.4);
+                }
+            });
+            $('btnDecreaseSedation').addEventListener('click', () => {
+                interventionLog.push('decrease_sedation');
+                addToLog("Intervention: Decreased sedation.");
+                if (asynchronyMode.startsWith('iee')) {
+                    const slider = $('ieeDrive');
+                    if (slider) {
+                        slider.value = Math.min(10, +slider.value + 2);
+                        slider.dispatchEvent(new Event('input'));
+                    }
+                    sim.asynchronySeverity = Math.max(0, sim.asynchronySeverity - 0.3);
+                } else if (asynchronyMode.startsWith('rt')) {
+                    const slider = $('rtCoupling');
+                    if (slider) {
+                        slider.value = Math.max(1, +slider.value - 2);
+                        slider.dispatchEvent(new Event('input'));
+                    }
+                    sim.asynchronySeverity = Math.max(0, sim.asynchronySeverity - 0.4);
+                }
+            });
+            $('btnAddNebulizer').addEventListener('click', () => {
+                interventionLog.push('add_nebulizer');
+                addToLog("Intervention: Administered nebulizer.");
+                sim.asynchronySeverity = Math.max(0, sim.asynchronySeverity - 0.3);
+                // NEW: Check for Auto-PEEP scenarios
+                if (asynchronyMode === 'iee2' || asynchronyMode === 'delayed1') {
+                    const sliderId = (asynchronyMode === 'iee2') ? 'ieePEEP' : 'delayedPEEP';
+                    const slider = $(sliderId);
+                    if (slider) {
+                        slider.value = Math.max(0, +slider.value - 3); // Flat 3 cmH2O reduction
+                        slider.dispatchEvent(new Event('input')); // Update UI and log
+                        addToLog(`Log: Nebulizer reduced intrinsic PEEP to ${(+slider.value).toFixed(1)}.`);
+                    }
+                }
+            });
+            $('btnParalysis').addEventListener('click', () => {
+                interventionLog.push('paralysis');
+                addToLog("Intervention: Administered paralytic.");
+                const driveSliders = ['ieeDrive', 'dtDrive', 'rtCoupling', 'rtDrive', 'expDrive', 'dcExpDrive']; // NEW: added expDrive & dcExpDrive
+                driveSliders.forEach(id => {
+                    const slider = $(id);
+                    if (slider) {
+                        slider.value = 0;
+                        slider.dispatchEvent(new Event('input'));
+                    }
+                });
+                // NEW: Don't switch scenarios. Just solve the current one.
+                // asynchronyMode = 'none'; 
+                // buttons['none'].click();
+
+                // This will stop all patient-driven logic in neuralPmus
+                asynchronyMode = 'paralyzed';
+
+                // But keep the UI showing the original problem
+                // buttons[asynchronyMode].classList.add('active'); 
+
+                sim.asynchronySeverity = 0;
+            });
+
+            // NEW: Hold Maneuver Buttons
+            $('btnInspHold').addEventListener('click', () => {
+                if (!sim.inInsp) {
+                    addToLog("Insp Hold must be pressed during inspiration.");
+                    return;
+                }
+                sim.holdPhase = 'insp';
+                sim.holdTime = 1.5; // Hold for 1.5 seconds
+                addToLog("Performing Inspiratory Hold...");
+            });
+            $('btnExpHold').addEventListener('click', () => {
+                if (sim.inInsp) {
+                    addToLog("Exp Hold must be pressed during expiration.");
+                    return;
+                }
+                sim.holdPhase = 'exp';
+                sim.holdTime = 1.5; // Hold for 1.5 seconds
+                addToLog("Performing Expiratory Hold...");
+            });
+
+
+            $('generateDebrief').addEventListener('click', generateDetailedDebrief);
+            closeDebrief.addEventListener('click', () => {
+                debriefModal.classList.add('hidden');
+                debriefModal.classList.remove('flex');
+                setAsynchrony('none');
+            });
+
+            // initial
+            setAsynchrony('none');
+            vcOnly.style.display = 'block';
+            document.querySelectorAll('.pc-only-setting').forEach(el => el.style.display = 'none');
+
+            resetSimulation();
+            animate(performance.now());
+
+            window.addEventListener('resize', function() {
+                setupCanvases();
+            });
+        }
+
+        document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+    })();
+    </script>
+
+</body>
+</html>
